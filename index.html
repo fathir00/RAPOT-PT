@@ -128,7 +128,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-display font-bold text-sm sm:text-base leading-tight truncate">Rapor Bulanan PT</div>
-          <div id="header-club-sub" class="text-[11px] text-sky-200 truncate">FTL - Depok Lama &bull; Evaluasi Berkelanjutan</div>
+          <div id="header-club-sub" class="text-[11px] text-sky-200 truncate">FTL - Depok Lama<span class="hidden sm:inline"> &bull; Evaluasi Berkelanjutan</span></div>
         </div>
       </div>
 
@@ -174,7 +174,20 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 pb-24 md:pb-12 space-y-4">
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-24 md:pb-12 space-y-4">
+
+    <!-- Mobile Sync Status Strip -->
+    <div class="sm:hidden flex items-center justify-between gap-2">
+      <button type="button" id="sync-status-mobile" onclick="switchTab('settings')"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-slate-700 border border-slate-200 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+        <span>Menyiapkan...</span>
+      </button>
+      <button type="button" onclick="switchTab('settings')"
+        class="text-[11px] font-bold text-ftl-blue hover:underline flex items-center gap-0.5 whitespace-nowrap">
+        Atur Sheets <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
 
     <!-- Simulation Demo Banner -->
     <div id="sim-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
@@ -257,7 +270,7 @@
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tugas Terbuka</span>
             <span class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
-              <i data-lucide="clock-alert" class="w-4 h-4"></i>
+              <i data-lucide="alarm-clock" class="w-4 h-4"></i>
             </span>
           </div>
           <div id="kpi-open-tasks" class="font-display text-2xl sm:text-3xl font-extrabold text-red-600 tabular-nums">0</div>
@@ -467,25 +480,35 @@
             </div>
           </div>
 
-          <!-- Photo Upload Box -->
-          <div class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold text-slate-600 flex items-center gap-1">
-                <i data-lucide="camera" class="w-3.5 h-3.5"></i> Foto Sesi 1-on-1
+          <!-- Photo Capture & Upload Box -->
+          <div class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600 flex items-center gap-1 shrink-0">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-ftl-blue"></i> Foto Sesi 1-on-1
               </span>
-              <span id="photo-ts-badge" class="text-[10px] font-mono text-slate-500"></span>
+              <span id="photo-ts-badge" class="text-[9.5px] font-mono text-slate-500 text-right truncate"></span>
             </div>
-            <div id="photo-preview-box" class="flex-1 min-h-[120px] flex items-center justify-center rounded-lg overflow-hidden bg-white border border-slate-200 mb-2">
-              <span class="text-[11px] text-slate-400 text-center px-3">Belum ada foto kunjungan / coaching</span>
+            <div id="photo-preview-box" onclick="openLiveCamera()"
+              class="flex-1 min-h-[128px] flex flex-col items-center justify-center rounded-lg overflow-hidden bg-white border border-slate-200 cursor-pointer hover:border-ftl-blue hover:bg-blue-50/40 transition">
+              <i data-lucide="camera" class="w-6 h-6 text-slate-400 mb-1"></i>
+              <span class="text-[11px] font-semibold text-slate-500 text-center px-3">Ketuk untuk aktifkan kamera</span>
             </div>
-            <div class="flex items-center gap-2">
-              <label class="flex-1 cursor-pointer text-center py-1.5 px-2.5 rounded-lg bg-ftl-navy hover:bg-slate-800 text-white text-xs font-bold transition">
-                Upload / Kamera
-                <input id="photo-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" />
-              </label>
-              <button type="button" id="btn-remove-photo" onclick="removePhoto()"
-                class="hidden py-1.5 px-2.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition">
-                Hapus
+            <!-- Hidden file inputs: Galeri & fallback kamera native perangkat -->
+            <input id="photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+            <input id="photo-native-cam-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" />
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openLiveCamera()"
+                class="flex-1 py-2 px-2.5 rounded-lg bg-ftl-navy hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> Aktifkan Kamera
+              </button>
+              <button type="button" onclick="triggerGalleryPicker()" title="Pilih foto dari galeri / file"
+                class="py-2 px-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center gap-1 transition shrink-0">
+                <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Galeri</span>
+              </button>
+              <button type="button" id="btn-remove-photo" onclick="removePhoto()" title="Hapus foto"
+                class="hidden py-2 px-2.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition shrink-0">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             </div>
           </div>
@@ -1300,6 +1323,140 @@
     </div>
   </div>
 
+  <!-- ==================== LIVE CAMERA & TIMESTAMP MODAL ==================== -->
+  <div id="camera-modal" onclick="if(event.target === this) closeLiveCamera()"
+    class="no-print fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 text-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-700 overflow-hidden max-h-[96vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="px-4 py-3 bg-ftl-navy flex items-center justify-between gap-2 border-b border-white/10">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="camera" class="w-4 h-4 text-sky-400 shrink-0"></i>
+          <span class="font-display font-bold text-sm truncate">Kamera Sesi 1-on-1</span>
+          <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/40 text-[9.5px] font-bold text-red-200 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span> LIVE TIMESTAMP
+          </span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="switchCameraFacing()" title="Putar kamera depan / belakang"
+            class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <i data-lucide="switch-camera" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeLiveCamera()" title="Tutup kamera"
+            class="p-1.5 rounded-lg bg-white/10 hover:bg-red-500/80 text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Camera Viewport -->
+      <div class="relative bg-black flex-1 min-h-[290px] sm:min-h-[340px] flex items-center justify-center overflow-hidden">
+        <video id="cam-video" autoplay playsinline webkit-playsinline muted class="w-full h-full max-h-[58vh] object-cover"></video>
+        <img id="cam-captured-preview" alt="Hasil foto sesi 1-on-1" class="hidden w-full h-full max-h-[58vh] object-contain bg-slate-950" />
+
+        <!-- Shutter Flash Effect -->
+        <div id="cam-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-150"></div>
+
+        <!-- Live Watermark Overlay -->
+        <div id="cam-live-overlay" class="pointer-events-none absolute inset-0 hidden flex-col justify-between">
+          <div class="flex justify-end p-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-ftl-navy/80 border border-sky-400/50 text-[9.5px] font-bold tracking-wide text-sky-100 shadow">
+              FTL &bull; SESI 1-ON-1
+            </span>
+          </div>
+          <div class="px-3 pb-3 pt-8 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent">
+            <div class="border-l-2 border-sky-400 pl-2.5 space-y-0.5">
+              <div id="cam-live-clock" class="font-mono font-extrabold text-sm sm:text-base text-white drop-shadow">--</div>
+              <div id="cam-live-club-doc" class="text-[11px] font-semibold text-sky-100 drop-shadow">-</div>
+              <div id="cam-live-pt-eval" class="text-[10.5px] text-slate-200 drop-shadow">-</div>
+              <div id="cam-live-gps" class="hidden font-mono text-[10px] text-emerald-300 drop-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="cam-loading" class="hidden absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <div class="w-8 h-8 border-2 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+          <div class="text-xs font-semibold text-slate-200">Mengaktifkan kamera perangkat...</div>
+          <div class="text-[10.5px] text-slate-400">Izinkan akses kamera bila muncul pop-up dari browser</div>
+        </div>
+
+        <!-- Fallback / Error View -->
+        <div id="cam-fallback" class="hidden absolute inset-0 bg-slate-900 flex flex-col items-center justify-center gap-3 p-5 text-center">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1 max-w-xs">
+            <div class="font-display font-bold text-sm text-white">Kamera Live Tidak Dapat Dibuka</div>
+            <p id="cam-fallback-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="flex flex-col w-full max-w-[260px] gap-2">
+            <button type="button" onclick="triggerNativeCameraFallback()"
+              class="w-full py-2.5 px-3 rounded-xl bg-ftl-blue hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="camera" class="w-4 h-4"></i> Buka Kamera Perangkat (Native)
+            </button>
+            <button type="button" onclick="triggerGalleryPicker()"
+              class="w-full py-2 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="image" class="w-4 h-4"></i> Pilih dari Galeri / File
+            </button>
+            <button type="button" onclick="startCameraStream(camFacing)"
+              class="w-full py-1.5 px-3 rounded-xl border border-slate-600 hover:bg-slate-800 text-slate-300 text-[11px] font-semibold transition">
+              Coba Ulang Kamera Live
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="px-4 py-3 bg-slate-900 border-t border-slate-800 space-y-2.5">
+        <!-- Options Row -->
+        <div id="cam-options-row" class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <label class="inline-flex items-center gap-1.5 text-slate-200 font-semibold cursor-pointer">
+            <input id="cam-stamp-toggle" type="checkbox" checked onchange="updateLiveCameraOverlay()"
+              class="rounded border-slate-600 bg-slate-800 text-ftl-blue focus:ring-ftl-blue" />
+            <span>Timestamp Real-Time</span>
+          </label>
+          <button type="button" id="cam-gps-btn" onclick="toggleCameraGPS()"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Aktifkan GPS</span>
+          </button>
+        </div>
+
+        <!-- Live Shutter Controls -->
+        <div id="cam-live-actions" class="flex items-center justify-between gap-3">
+          <button type="button" onclick="triggerGalleryPicker()"
+            class="w-24 py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1 transition">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> Galeri
+          </button>
+
+          <button type="button" onclick="captureLivePhoto()" title="Ambil foto sekarang"
+            class="w-16 h-16 rounded-full bg-white p-1 shadow-lg active:scale-95 transition flex items-center justify-center ring-4 ring-white/20">
+            <span class="w-full h-full rounded-full bg-ftl-blue hover:bg-blue-600 border-2 border-slate-200 flex items-center justify-center">
+              <i data-lucide="camera" class="w-6 h-6 text-white"></i>
+            </span>
+          </button>
+
+          <button type="button" onclick="switchCameraFacing()"
+            class="w-24 py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1 transition">
+            <i data-lucide="switch-camera" class="w-3.5 h-3.5"></i> Putar
+          </button>
+        </div>
+
+        <!-- Captured Review Controls -->
+        <div id="cam-review-actions" class="hidden flex items-center gap-2.5">
+          <button type="button" onclick="retakeLivePhoto()"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Foto
+          </button>
+          <button type="button" onclick="confirmCapturedPhoto()"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+            <i data-lucide="check" class="w-4 h-4"></i> Gunakan Foto Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST CONTAINER ==================== -->
   <div id="toast-container" class="no-print fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1584,6 +1741,14 @@
     const gsReportTimers = {};
     const reportSaveTimers = {};
     const sigPads = {};
+    let camStream = null;
+    let camFacing = 'environment';
+    let camClockTimer = null;
+    let camCapturedDataUrl = '';
+    let camCapturedTs = '';
+    let camGpsCoords = '';
+    let camGpsActive = false;
+    let camGpsLoading = false;
 
     // ================= UTILITY HELPERS =================
     function uid(prefix = 't') {
@@ -1657,6 +1822,28 @@
       return `${pad(dateObj.getDate())} ${monthsShort[dateObj.getMonth()]} ${dateObj.getFullYear()} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())} WIB`;
     }
 
+    function getTimezoneLabel(dateObj = new Date()) {
+      const offsetMin = -dateObj.getTimezoneOffset();
+      if (offsetMin === 420) return 'WIB';
+      if (offsetMin === 480) return 'WITA';
+      if (offsetMin === 540) return 'WIT';
+      const sign = offsetMin >= 0 ? '+' : '-';
+      const hrs = Math.floor(Math.abs(offsetMin) / 60);
+      return `GMT${sign}${hrs}`;
+    }
+
+    function formatRealtimeTimestamp(dateObj = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      const daysShort = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const d = daysShort[dateObj.getDay()];
+      const dt = pad(dateObj.getDate());
+      const m = monthsShort[dateObj.getMonth()];
+      const y = dateObj.getFullYear();
+      const t = `${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())}`;
+      return `${d}, ${dt} ${m} ${y} • ${t} ${getTimezoneLabel(dateObj)}`;
+    }
+
     function generateDocNo(ptId, period) {
       const pTag = (period || '2026-12').replace('-', '').slice(2);
       const code = String(ptId || 'PT').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(-4);
@@ -1707,27 +1894,33 @@
 
     function updateSyncStatus(status) {
       const el = document.getElementById('sync-status-badge');
-      if (!el) return;
+      const mobEl = document.getElementById('sync-status-mobile');
       const map = {
-        loading: { dot: 'bg-sky-300 animate-pulse', text: 'Menyinkronkan...', cls: 'bg-white/10 text-sky-100 border-white/15' },
-        saving: { dot: 'bg-amber-300 animate-pulse', text: 'Menyimpan...', cls: 'bg-amber-500/20 text-amber-100 border-amber-300/30' },
-        saved: { dot: 'bg-emerald-400', text: 'Tersimpan Cloud', cls: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30' },
-        sheets_saving: { dot: 'bg-amber-300 animate-pulse', text: 'Menyimpan Sheets...', cls: 'bg-amber-500/20 text-amber-100 border-amber-300/30' },
-        sheets_saved: { dot: 'bg-emerald-400', text: 'Tersimpan Sheets', cls: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30' },
-        sheets_connected: { dot: 'bg-emerald-300', text: 'Sheets Terhubung', cls: 'bg-emerald-500/15 text-emerald-100 border-emerald-300/25' },
-        sheets_error: { dot: 'bg-red-400', text: 'Sheets Gagal', cls: 'bg-red-500/25 text-red-100 border-red-300/40' },
-        local: { dot: 'bg-emerald-300', text: 'Tersimpan Lokal', cls: 'bg-white/10 text-sky-100 border-white/20' },
-        error: { dot: 'bg-red-400', text: 'Gagal Sinkron', cls: 'bg-red-500/25 text-red-100 border-red-300/40' }
+        loading: { dot: 'bg-sky-300 animate-pulse', mobDot: 'bg-sky-500 animate-pulse', text: 'Menyinkronkan...', cls: 'bg-white/10 text-sky-100 border-white/15', mobCls: 'bg-sky-50 text-sky-800 border-sky-200' },
+        saving: { dot: 'bg-amber-300 animate-pulse', mobDot: 'bg-amber-500 animate-pulse', text: 'Menyimpan...', cls: 'bg-amber-500/20 text-amber-100 border-amber-300/30', mobCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        saved: { dot: 'bg-emerald-400', mobDot: 'bg-emerald-500', text: 'Tersimpan Cloud', cls: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30', mobCls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        sheets_saving: { dot: 'bg-amber-300 animate-pulse', mobDot: 'bg-amber-500 animate-pulse', text: 'Menyimpan Sheets...', cls: 'bg-amber-500/20 text-amber-100 border-amber-300/30', mobCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        sheets_saved: { dot: 'bg-emerald-400', mobDot: 'bg-emerald-500', text: 'Tersimpan Sheets', cls: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30', mobCls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        sheets_connected: { dot: 'bg-emerald-300', mobDot: 'bg-emerald-500', text: 'Sheets Terhubung', cls: 'bg-emerald-500/15 text-emerald-100 border-emerald-300/25', mobCls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        sheets_error: { dot: 'bg-red-400', mobDot: 'bg-red-500', text: 'Sheets Gagal', cls: 'bg-red-500/25 text-red-100 border-red-300/40', mobCls: 'bg-red-50 text-red-700 border-red-200' },
+        local: { dot: 'bg-emerald-300', mobDot: 'bg-emerald-500', text: 'Tersimpan Lokal', cls: 'bg-white/10 text-sky-100 border-white/20', mobCls: 'bg-white text-slate-700 border-slate-200' },
+        error: { dot: 'bg-red-400', mobDot: 'bg-red-500', text: 'Gagal Sinkron', cls: 'bg-red-500/25 text-red-100 border-red-300/40', mobCls: 'bg-red-50 text-red-700 border-red-200' }
       };
       const cfg = map[status] || map.local;
-      el.className = `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border whitespace-nowrap ${cfg.cls}`;
-      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span><span>${cfg.text}</span>`;
+      if (el) {
+        el.className = `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border whitespace-nowrap ${cfg.cls}`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span><span>${cfg.text}</span>`;
+      }
+      if (mobEl) {
+        mobEl.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border shadow-sm whitespace-nowrap ${cfg.mobCls}`;
+        mobEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${cfg.mobDot}"></span><span>${cfg.text}</span>`;
+      }
     }
 
     function refreshClubBrandingUI() {
       const club = getClubName();
       const sub = document.getElementById('header-club-sub');
-      if (sub) sub.textContent = `${club} • Evaluasi Berkelanjutan`;
+      if (sub) sub.innerHTML = `${escapeHtml(club)}<span class="hidden sm:inline"> &bull; Evaluasi Berkelanjutan</span>`;
       const lbl = document.getElementById('form-club-label');
       if (lbl) lbl.textContent = club;
     }
@@ -2389,12 +2582,13 @@
         { grade: 'D', range: `< ${gC}`, label: 'Kurang', desc: 'Evaluasi khusus & action plan mingguan', cls: 'bg-red-50 border-red-200 text-red-800' }
       ];
       return items.map(it => `
-        <div class="rounded-xl border px-3 py-2 ${it.cls}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-display font-extrabold text-xs sm:text-sm">Grade ${it.grade} &bull; ${it.label}</span>
-            <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-white/70 rounded">${it.range}</span>
+        <div class="rounded-xl border px-2.5 sm:px-3 py-2 ${it.cls} flex flex-col justify-between gap-1">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-display font-extrabold text-xs sm:text-sm whitespace-nowrap">Grade ${it.grade}</span>
+            <span class="font-mono text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 bg-white/75 rounded shrink-0">${it.range}</span>
           </div>
-          ${compact ? '' : `<div class="text-[11px] opacity-85 mt-0.5">${it.desc}</div>`}
+          <div class="text-[11px] sm:text-xs font-semibold leading-tight">${it.label}</div>
+          ${compact ? '' : `<div class="text-[11px] opacity-80 leading-snug">${it.desc}</div>`}
         </div>
       `).join('');
     }
@@ -2711,14 +2905,25 @@
       const ts = document.getElementById('photo-ts-badge');
       const rmBtn = document.getElementById('btn-remove-photo');
       if (rep.photo) {
-        box.innerHTML = `<img src="${escapeHtml(rep.photo)}" alt="Foto sesi coaching" class="w-full h-36 object-cover" />`;
+        box.className = 'flex-1 min-h-[128px] flex items-center justify-center rounded-lg overflow-hidden bg-slate-900 border border-slate-300 cursor-pointer relative group transition';
+        box.innerHTML = `
+          <img src="${escapeHtml(rep.photo)}" alt="Foto sesi coaching" class="w-full max-h-48 object-contain" />
+          <div class="absolute inset-x-0 bottom-0 bg-slate-950/70 text-white text-[10px] font-semibold text-center py-1 opacity-0 group-hover:opacity-100 transition">
+            Ketuk untuk ambil foto ulang
+          </div>
+        `;
         ts.textContent = rep.photoTs || '';
         rmBtn.classList.remove('hidden');
       } else {
-        box.innerHTML = `<span class="text-[11px] text-slate-400 text-center px-3">Belum ada foto kunjungan / coaching</span>`;
+        box.className = 'flex-1 min-h-[128px] flex flex-col items-center justify-center rounded-lg overflow-hidden bg-white border border-slate-200 cursor-pointer hover:border-ftl-blue hover:bg-blue-50/40 transition';
+        box.innerHTML = `
+          <i data-lucide="camera" class="w-6 h-6 text-slate-400 mb-1"></i>
+          <span class="text-[11px] font-semibold text-slate-500 text-center px-3">Ketuk untuk aktifkan kamera</span>
+        `;
         ts.textContent = '';
         rmBtn.classList.add('hidden');
       }
+      safeCreateIcons();
     }
 
     function renderMonitoringChecklist(rep) {
@@ -2999,21 +3204,449 @@
       safeCreateIcons();
     }
 
-    function compressImageFile(file, maxWidth = 480, quality = 0.62) {
+    // ================= LIVE CAMERA & TIMESTAMP WATERMARK =================
+    function fillRoundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function getActiveCameraMeta(dateObj = new Date()) {
+      const rep = ensureReport(activePTId);
+      const pt = state.roster.find(r => r.id === activePTId);
+      return {
+        timestampText: formatRealtimeTimestamp(dateObj),
+        clubName: getClubName(),
+        docNo: rep.docNo || '-',
+        ptName: pt ? pt.name : '-',
+        evaluatorName: rep.evaluator || getDefaultEvaluator(),
+        gpsText: camGpsActive && camGpsCoords ? camGpsCoords : ''
+      };
+    }
+
+    function drawWatermarkOnCanvas(ctx, w, h, meta) {
+      const base = Math.min(w, h);
+      const padX = Math.max(10, Math.round(base * 0.035));
+      const padY = Math.max(8, Math.round(base * 0.028));
+      const tsSize = Math.max(13, Math.round(base * 0.044));
+      const subSize = Math.max(9.5, Math.round(base * 0.027));
+      const gpsSize = Math.max(9, Math.round(base * 0.023));
+      const lineGap = Math.max(3, Math.round(subSize * 0.32));
+
+      // Top-right authenticity badge
+      const badgeFontSize = Math.max(9, Math.round(base * 0.022));
+      ctx.save();
+      ctx.font = `700 ${badgeFontSize}px Inter, Arial, sans-serif`;
+      const badgeText = 'FTL • SESI 1-ON-1';
+      const badgeTextW = ctx.measureText(badgeText).width;
+      const bw = badgeTextW + Math.round(badgeFontSize * 1.4);
+      const bh = Math.round(badgeFontSize * 1.9);
+      const bx = w - bw - padX;
+      const by = padY;
+      fillRoundRectPath(ctx, bx, by, bw, bh, 6);
+      ctx.fillStyle = 'rgba(15, 45, 89, 0.84)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeText, bx + (bw - badgeTextW) / 2, by + bh / 2 + 0.5);
+
+      // Bottom dark gradient scrim
+      const infoLines = [
+        { text: `${meta.clubName}  •  ${meta.docNo}`, size: subSize, color: '#e0f2fe', weight: '600' },
+        { text: `PT: ${meta.ptName}  |  FM: ${meta.evaluatorName}`, size: subSize, color: '#e2e8f0', weight: '500' }
+      ];
+      if (meta.gpsText) {
+        infoLines.push({ text: `GPS: ${meta.gpsText}`, size: gpsSize, color: '#6ee7b7', weight: '600', mono: true });
+      }
+      const totalInfoH = infoLines.reduce((acc, l) => acc + l.size + lineGap, 0);
+      const barContentH = tsSize + lineGap + totalInfoH + padY * 1.5;
+      const gradTop = Math.max(0, h - barContentH - Math.round(base * 0.12));
+
+      const grad = ctx.createLinearGradient(0, gradTop, 0, h);
+      grad.addColorStop(0, 'rgba(10, 31, 63, 0)');
+      grad.addColorStop(0.45, 'rgba(10, 31, 63, 0.72)');
+      grad.addColorStop(1, 'rgba(10, 31, 63, 0.94)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, gradTop, w, h - gradTop);
+
+      // Left sky-blue accent bar
+      const textStartX = padX + Math.max(8, Math.round(base * 0.022));
+      const topLineY = h - padY - totalInfoH - lineGap - tsSize;
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(padX, topLineY, Math.max(3, Math.round(base * 0.008)), h - padY - topLineY);
+
+      // Timestamp line
+      ctx.textBaseline = 'top';
+      ctx.font = `800 ${tsSize}px "Courier New", ui-monospace, monospace`;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 4;
+      ctx.fillText(meta.timestampText, textStartX, topLineY, w - textStartX - padX);
+
+      // Details lines
+      let currY = topLineY + tsSize + lineGap;
+      infoLines.forEach(line => {
+        ctx.font = `${line.weight} ${line.size}px ${line.mono ? '"Courier New", monospace' : 'Inter, Arial, sans-serif'}`;
+        ctx.fillStyle = line.color;
+        ctx.fillText(line.text, textStartX, currY, w - textStartX - padX);
+        currY += line.size + lineGap;
+      });
+      ctx.restore();
+    }
+
+    function encodeCanvasUnderLimit(canvas, maxLen = 180000) {
+      const qualities = [0.78, 0.68, 0.56, 0.45, 0.35];
+      let out = canvas.toDataURL('image/jpeg', qualities[0]);
+      for (let i = 1; i < qualities.length && out.length > maxLen; i++) {
+        out = canvas.toDataURL('image/jpeg', qualities[i]);
+      }
+      return out;
+    }
+
+    function updateLiveCameraOverlay() {
+      const overlay = document.getElementById('cam-live-overlay');
+      const stampOn = document.getElementById('cam-stamp-toggle')?.checked !== false;
+      const reviewOpen = !document.getElementById('cam-review-actions')?.classList.contains('hidden');
+      const fallbackOpen = !document.getElementById('cam-fallback')?.classList.contains('hidden');
+      const loadingOpen = !document.getElementById('cam-loading')?.classList.contains('hidden');
+
+      if (!overlay) return;
+      if (!stampOn || reviewOpen || fallbackOpen || loadingOpen) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        return;
+      }
+
+      const meta = getActiveCameraMeta(new Date());
+      document.getElementById('cam-live-clock').textContent = meta.timestampText;
+      document.getElementById('cam-live-club-doc').textContent = `${meta.clubName} • ${meta.docNo}`;
+      document.getElementById('cam-live-pt-eval').textContent = `PT: ${meta.ptName} | FM: ${meta.evaluatorName}`;
+
+      const gpsEl = document.getElementById('cam-live-gps');
+      if (meta.gpsText) {
+        gpsEl.textContent = `GPS: ${meta.gpsText}`;
+        gpsEl.classList.remove('hidden');
+      } else {
+        gpsEl.classList.add('hidden');
+      }
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function stopCameraStream() {
+      if (camStream) {
+        try {
+          camStream.getTracks().forEach(track => track.stop());
+        } catch (err) {
+          console.warn('Error stopping camera track:', err);
+        }
+        camStream = null;
+      }
+      const video = document.getElementById('cam-video');
+      if (video) {
+        video.srcObject = null;
+      }
+    }
+
+    function showCameraFallback(message) {
+      stopCameraStream();
+      document.getElementById('cam-loading').classList.add('hidden');
+      document.getElementById('cam-live-overlay').classList.add('hidden');
+      document.getElementById('cam-live-overlay').classList.remove('flex');
+      document.getElementById('cam-video').classList.add('hidden');
+      document.getElementById('cam-captured-preview').classList.add('hidden');
+      document.getElementById('cam-fallback-msg').textContent = message;
+      document.getElementById('cam-fallback').classList.remove('hidden');
+      document.getElementById('cam-live-actions').classList.add('hidden');
+      document.getElementById('cam-review-actions').classList.add('hidden');
+      safeCreateIcons();
+    }
+
+    async function startCameraStream(facing = 'environment') {
+      stopCameraStream();
+      camFacing = facing;
+
+      const video = document.getElementById('cam-video');
+      const loading = document.getElementById('cam-loading');
+      const fallback = document.getElementById('cam-fallback');
+      const previewImg = document.getElementById('cam-captured-preview');
+
+      previewImg.classList.add('hidden');
+      fallback.classList.add('hidden');
+      video.classList.remove('hidden');
+      loading.classList.remove('hidden');
+      document.getElementById('cam-live-actions').classList.remove('hidden');
+      document.getElementById('cam-review-actions').classList.add('hidden');
+      document.getElementById('cam-options-row').classList.remove('hidden');
+      updateLiveCameraOverlay();
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+        showCameraFallback('Browser atau halaman ini tidak mendukung kamera live (pastikan dibuka lewat HTTPS, misalnya GitHub Pages). Gunakan tombol kamera perangkat atau galeri di bawah.');
+        return;
+      }
+
+      try {
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: facing },
+              width: { ideal: 1280 },
+              height: { ideal: 960 }
+            },
+            audio: false
+          });
+        } catch (constraintErr) {
+          if (constraintErr?.name === 'OverconstrainedError' || constraintErr?.name === 'NotFoundError') {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          } else {
+            throw constraintErr;
+          }
+        }
+
+        // Pastikan modal belum ditutup saat menunggu izin kamera
+        const modal = document.getElementById('camera-modal');
+        if (!modal || modal.classList.contains('hidden')) {
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+
+        camStream = stream;
+        const activeTrack = stream.getVideoTracks()[0];
+        const actualFacing = activeTrack?.getSettings?.()?.facingMode || facing;
+        camFacing = actualFacing === 'user' ? 'user' : 'environment';
+
+        video.classList.toggle('scale-x-[-1]', camFacing === 'user');
+        video.srcObject = stream;
+        await video.play();
+
+        loading.classList.add('hidden');
+        updateLiveCameraOverlay();
+      } catch (err) {
+        console.warn('getUserMedia failed:', err);
+        let msg = 'Tidak dapat mengakses kamera secara langsung. Silakan gunakan tombol kamera perangkat atau pilih foto dari galeri.';
+        if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
+          msg = 'Izin kamera ditolak oleh browser/perangkat. Aktifkan izin kamera di pengaturan browser Anda, atau gunakan kamera perangkat / galeri di bawah.';
+        } else if (err?.name === 'NotFoundError' || err?.name === 'DevicesNotFoundError') {
+          msg = 'Tidak ditemukan kamera yang aktif pada perangkat ini. Silakan pilih foto dari galeri/file.';
+        } else if (err?.name === 'NotReadableError' || err?.name === 'TrackStartError') {
+          msg = 'Kamera sedang digunakan oleh aplikasi lain. Tutup aplikasi tersebut lalu coba ulang.';
+        } else if (err?.name === 'SecurityError') {
+          msg = 'Akses kamera dibatasi oleh konteks keamanan/iframe preview. Buka langsung di GitHub Pages (HTTPS) atau gunakan tombol kamera perangkat di bawah.';
+        }
+        showCameraFallback(msg);
+      }
+    }
+
+    function openLiveCamera() {
+      camCapturedDataUrl = '';
+      camCapturedTs = '';
+      const modal = document.getElementById('camera-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (camClockTimer) clearInterval(camClockTimer);
+      camClockTimer = setInterval(updateLiveCameraOverlay, 1000);
+      safeCreateIcons();
+      startCameraStream(camFacing);
+    }
+
+    function closeLiveCamera() {
+      stopCameraStream();
+      if (camClockTimer) {
+        clearInterval(camClockTimer);
+        camClockTimer = null;
+      }
+      camCapturedDataUrl = '';
+      camCapturedTs = '';
+      const modal = document.getElementById('camera-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function switchCameraFacing() {
+      const nextFacing = camFacing === 'environment' ? 'user' : 'environment';
+      startCameraStream(nextFacing);
+    }
+
+    function updateGpsButtonUI() {
+      const btn = document.getElementById('cam-gps-btn');
+      if (!btn) return;
+      if (camGpsLoading) {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold transition';
+        btn.innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 animate-pulse"></i><span>Mencari GPS...</span>`;
+      } else if (camGpsActive && camGpsCoords) {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold transition';
+        btn.innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>GPS Aktif</span>`;
+      } else {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition';
+        btn.innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i><span>Aktifkan GPS</span>`;
+      }
+      safeCreateIcons();
+    }
+
+    function toggleCameraGPS() {
+      if (camGpsActive) {
+        camGpsActive = false;
+        camGpsCoords = '';
+        updateGpsButtonUI();
+        updateLiveCameraOverlay();
+        return;
+      }
+      if (!navigator.geolocation) {
+        showToast('Perangkat ini tidak mendukung fitur lokasi GPS.', 'info');
+        return;
+      }
+      camGpsLoading = true;
+      updateGpsButtonUI();
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          camGpsLoading = false;
+          camGpsActive = true;
+          camGpsCoords = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+          updateGpsButtonUI();
+          updateLiveCameraOverlay();
+          showToast('Koordinat GPS ditambahkan ke watermark.', 'success');
+        },
+        (err) => {
+          camGpsLoading = false;
+          camGpsActive = false;
+          camGpsCoords = '';
+          updateGpsButtonUI();
+          showToast('Izin lokasi GPS ditolak atau tidak tersedia.', 'info');
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+
+    function captureLivePhoto() {
+      const video = document.getElementById('cam-video');
+      if (!video || !video.videoWidth || !video.videoHeight) {
+        showToast('Kamera belum siap, tunggu sebentar lalu coba lagi.', 'info');
+        return;
+      }
+
+      // Flash feedback
+      const flash = document.getElementById('cam-flash');
+      if (flash) {
+        flash.style.opacity = '0.85';
+        setTimeout(() => { flash.style.opacity = '0'; }, 140);
+      }
+
+      const maxDim = 720;
+      const scale = Math.min(1, maxDim / Math.max(video.videoWidth, video.videoHeight));
+      const cw = Math.round(video.videoWidth * scale);
+      const ch = Math.round(video.videoHeight * scale);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+
+      // Mirror capture hanya pada gambar kamera depan, agar teks watermark tetap normal
+      ctx.save();
+      if (camFacing === 'user') {
+        ctx.translate(cw, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, 0, 0, cw, ch);
+      ctx.restore();
+
+      const captureDate = new Date();
+      const meta = getActiveCameraMeta(captureDate);
+      camCapturedTs = meta.timestampText;
+
+      if (document.getElementById('cam-stamp-toggle')?.checked !== false) {
+        drawWatermarkOnCanvas(ctx, cw, ch, meta);
+      }
+
+      camCapturedDataUrl = encodeCanvasUnderLimit(canvas, 180000);
+
+      const previewImg = document.getElementById('cam-captured-preview');
+      previewImg.src = camCapturedDataUrl;
+      previewImg.classList.remove('hidden');
+      video.classList.add('hidden');
+      document.getElementById('cam-live-overlay').classList.add('hidden');
+      document.getElementById('cam-live-overlay').classList.remove('flex');
+      document.getElementById('cam-options-row').classList.add('hidden');
+      document.getElementById('cam-live-actions').classList.add('hidden');
+      document.getElementById('cam-review-actions').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function retakeLivePhoto() {
+      camCapturedDataUrl = '';
+      camCapturedTs = '';
+      document.getElementById('cam-captured-preview').classList.add('hidden');
+      document.getElementById('cam-video').classList.remove('hidden');
+      document.getElementById('cam-options-row').classList.remove('hidden');
+      document.getElementById('cam-live-actions').classList.remove('hidden');
+      document.getElementById('cam-review-actions').classList.add('hidden');
+      if (!camStream || !camStream.active) {
+        startCameraStream(camFacing);
+      } else {
+        updateLiveCameraOverlay();
+      }
+    }
+
+    function confirmCapturedPhoto() {
+      if (!camCapturedDataUrl) return;
+      const rep = ensureReport(activePTId);
+      rep.photo = camCapturedDataUrl;
+      rep.photoTs = camCapturedTs || formatRealtimeTimestamp(new Date());
+      scheduleSaveReport(activePTId, state.period, true);
+      renderPhotoBox(rep);
+      closeLiveCamera();
+      showToast('Foto sesi 1-on-1 dengan timestamp berhasil disimpan!', 'success');
+    }
+
+    function triggerGalleryPicker() {
+      const inp = document.getElementById('photo-input');
+      if (inp) inp.click();
+    }
+
+    function triggerNativeCameraFallback() {
+      const inp = document.getElementById('photo-native-cam-input');
+      if (inp) inp.click();
+    }
+
+    function processPhotoFileWithTimestamp(file, stampWatermark = true) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
         reader.onload = (e) => {
           const img = new Image();
-          img.onerror = () => resolve(String(e.target.result || ''));
+          img.onerror = () => reject(new Error('Gagal membaca file gambar'));
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
+            const maxDim = 720;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const cw = Math.round(img.width * scale);
+            const ch = Math.round(img.height * scale);
             const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = cw;
+            canvas.height = ch;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            ctx.drawImage(img, 0, 0, cw, ch);
+
+            const meta = getActiveCameraMeta(new Date());
+            if (stampWatermark) {
+              drawWatermarkOnCanvas(ctx, cw, ch, meta);
+            }
+            resolve({
+              dataUrl: encodeCanvasUnderLimit(canvas, 180000),
+              timestamp: meta.timestampText
+            });
           };
           img.src = String(e.target.result || '');
         };
@@ -3025,13 +3658,18 @@
       const file = event.target.files?.[0];
       if (!file) return;
       try {
-        const compressed = await compressImageFile(file, 480, 0.62);
+        const stampOn = document.getElementById('cam-stamp-toggle')?.checked !== false;
+        const result = await processPhotoFileWithTimestamp(file, stampOn);
         const rep = ensureReport(activePTId);
-        rep.photo = compressed;
-        rep.photoTs = formatIdTimestamp(new Date());
+        rep.photo = result.dataUrl;
+        rep.photoTs = result.timestamp;
         scheduleSaveReport(activePTId, state.period, true);
         renderPhotoBox(rep);
-        showToast('Foto sesi berhasil ditambahkan & dioptimasi.', 'success');
+        const camModal = document.getElementById('camera-modal');
+        if (camModal && !camModal.classList.contains('hidden')) {
+          closeLiveCamera();
+        }
+        showToast('Foto sesi dengan timestamp berhasil ditambahkan!', 'success');
       } catch (err) {
         showToast('Gagal memproses foto.', 'error');
       }
@@ -4019,9 +4657,9 @@
             </div>
 
             ${rep.photo ? `
-              <div style="width:120px;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;text-align:center;">
-                <img src="${escapeHtml(rep.photo)}" style="width:100%;height:78px;object-fit:cover;display:block;" />
-                <div style="font-size:7px;padding:2px;color:#475569;background:#f8fafc;">${escapeHtml(rep.photoTs || '')}</div>
+              <div style="width:140px;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;text-align:center;background:#0f172a;">
+                <img src="${escapeHtml(rep.photo)}" style="width:100%;height:96px;object-fit:contain;display:block;" />
+                <div style="font-size:6.5px;padding:2px 3px;color:#334155;background:#f8fafc;border-top:1px solid #cbd5e1;">${escapeHtml(rep.photoTs || '')}</div>
               </div>
             ` : ''}
           </div>
@@ -4547,6 +5185,13 @@
       window.addEventListener('resize', () => {
         if (activeTab === 'form') resizeAllSignatures();
       });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const camModal = document.getElementById('camera-modal');
+          if (camModal && !camModal.classList.contains('hidden')) closeLiveCamera();
+        }
+      });
+      window.addEventListener('pagehide', stopCameraStream);
 
       switchTab('dashboard');
       updateSyncStatus('local');
