@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FTL Gym — Rapor &amp; Evaluasi Bulanan Personal Trainer</title>
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -85,16 +85,875 @@
       display: none;
     }
 
+    /* Scoped Technical Blueprint (Opsi B) styles for A4 PDF output */
+    #print-area .bp-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #print-area .bp-a4-sheet {
+      --bp-navy: #0f2d59;
+      --bp-blue: #1d63dc;
+      --bp-ink: #0f172a;
+      --bp-muted: #475569;
+      --bp-line: #94a3b8;
+      --bp-line-soft: #cbd5e1;
+      --bp-grid: rgba(15, 45, 89, 0.055);
+      --bp-ok-bg: #ecfdf5;
+      --bp-ok-bd: #059669;
+      --bp-ok-tx: #065f46;
+      --bp-warn-bg: #fffbeb;
+      --bp-warn-bd: #d97706;
+      --bp-warn-tx: #92400e;
+      --bp-bad-bg: #fef2f2;
+      --bp-bad-bd: #dc2626;
+      --bp-bad-tx: #991b1b;
+      --bp-exc-bg: #f1f5f9;
+      --bp-exc-bd: #64748b;
+      --bp-exc-tx: #475569;
+      --bp-surface: #f5f8fc;
+
+      box-sizing: border-box;
+      width: 210mm;
+      min-height: 296mm;
+      background: #ffffff;
+      color: var(--bp-ink);
+      font-family: 'Inter', Arial, sans-serif;
+      padding: 9mm 10mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    #print-area .bp-a4-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    #print-area .bp-a4-sheet * {
+      box-sizing: border-box;
+    }
+
+    #print-area .bp-frame {
+      flex: 1;
+      border: 1.5px solid var(--bp-navy);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    #print-area .bp-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--bp-blue);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    #print-area .bp-corner.tl { top: -4px; left: -4px; border-width: 2.5px 0 0 2.5px; }
+    #print-area .bp-corner.tr { top: -4px; right: -4px; border-width: 2.5px 2.5px 0 0; }
+    #print-area .bp-corner.bl { bottom: -4px; left: -4px; border-width: 0 0 2.5px 2.5px; }
+    #print-area .bp-corner.br { bottom: -4px; right: -4px; border-width: 0 2.5px 2.5px 0; }
+
+    #print-area .bp-grid-bg {
+      background-color: var(--bp-surface);
+      background-image:
+        linear-gradient(var(--bp-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    #print-area .bp-ruler {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5px 8px;
+      border-bottom: 1px solid var(--bp-line-soft);
+      background: #f8fafc;
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-header {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      border-bottom: 1.5px solid var(--bp-navy);
+    }
+
+    #print-area .bp-header-left {
+      padding: 10px 13px;
+      border-right: 1.5px solid var(--bp-navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    #print-area .bp-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #print-area .bp-logo {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--bp-navy);
+      background: var(--bp-navy);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    #print-area .bp-kicker {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--bp-blue);
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-doc-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--bp-navy);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    #print-area .bp-meta-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 3px;
+      font-size: 8.5px;
+      color: var(--bp-muted);
+    }
+
+    #print-area .bp-meta-inline strong {
+      color: var(--bp-navy);
+    }
+
+    #print-area .bp-header-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 1fr);
+      font-size: 7.8px;
+      background: #ffffff;
+    }
+
+    #print-area .bp-tb-cell {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--bp-line-soft);
+      border-right: 1px solid var(--bp-line-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #print-area .bp-tb-cell:nth-child(2n) { border-right: none; }
+    #print-area .bp-tb-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+    #print-area .bp-tb-lbl {
+      font-size: 6.4px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-tb-val {
+      font-size: 8.3px;
+      font-weight: 700;
+      color: var(--bp-navy);
+      margin-top: 1px;
+    }
+
+    #print-area .bp-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1.45fr;
+      border-bottom: 1.5px solid var(--bp-navy);
+    }
+
+    #print-area .bp-hero-box {
+      padding: 9px 11px;
+      position: relative;
+    }
+
+    #print-area .bp-hero-box-left {
+      border-right: 1px solid var(--bp-navy);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    #print-area .bp-hero-box-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    #print-area .bp-box-tag {
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--bp-navy);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #print-area .bp-box-tag span.sub {
+      color: #64748b;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    #print-area .bp-photo-frame {
+      position: relative;
+      border: 1px solid var(--bp-navy);
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: #0c2340;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #print-area .bp-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #print-area .bp-photo-empty {
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 7.5px;
+      gap: 4px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    #print-area .bp-score-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    #print-area .bp-score-main-num {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 0.95;
+      color: var(--bp-navy);
+      letter-spacing: -0.03em;
+    }
+
+    #print-area .bp-score-denom {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      margin-left: 2px;
+    }
+
+    #print-area .bp-score-status-col {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    #print-area .bp-grade-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border: 1.8px solid;
+      font-size: 9.8px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    #print-area .bp-pass-gap {
+      font-size: 7.5px;
+      font-weight: 700;
+    }
+
+    #print-area .bp-cnt-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    #print-area .bp-cnt-box {
+      border: 1px solid var(--bp-line-soft);
+      padding: 3px 5px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    #print-area .bp-cnt-box .num { font-size: 11px; font-weight: 800; line-height: 1.1; }
+    #print-area .bp-cnt-box .lbl { font-size: 6.4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+    #print-area .bp-cnt-box.ok { border-color: var(--bp-ok-bd); background: var(--bp-ok-bg); color: var(--bp-ok-tx); }
+    #print-area .bp-cnt-box.warn { border-color: var(--bp-warn-bd); background: var(--bp-warn-bg); color: var(--bp-warn-tx); }
+    #print-area .bp-cnt-box.bad { border-color: var(--bp-bad-bd); background: var(--bp-bad-bg); color: var(--bp-bad-tx); }
+    #print-area .bp-cnt-box.exc { border-color: var(--bp-exc-bd); background: var(--bp-exc-bg); color: var(--bp-exc-tx); }
+
+    #print-area .bp-pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    #print-area .bp-pillar-card {
+      border: 1px solid var(--bp-line);
+      background: #ffffff;
+      padding: 5px 6px;
+    }
+
+    #print-area .bp-pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 6.8px;
+      font-weight: 700;
+      color: var(--bp-muted);
+      letter-spacing: 0.04em;
+    }
+
+    #print-area .bp-pillar-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--bp-navy);
+      margin: 2px 0 4px;
+    }
+
+    #print-area .bp-pillar-val span {
+      font-size: 7.8px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    #print-area .bp-meter {
+      height: 6px;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    #print-area .bp-meter > div {
+      height: 100%;
+    }
+
+    #print-area .bp-section {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--bp-navy);
+    }
+
+    #print-area .bp-section.grow {
+      flex: 1;
+    }
+
+    #print-area .bp-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--bp-navy);
+    }
+
+    #print-area .bp-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.2px;
+      font-weight: 800;
+      color: var(--bp-navy);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-sec-code {
+      background: var(--bp-navy);
+      color: #ffffff;
+      padding: 1.5px 5px;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    #print-area .bp-sec-meta {
+      font-size: 7.4px;
+      font-weight: 700;
+      color: var(--bp-blue);
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      padding: 1.5px 6px;
+      white-space: nowrap;
+    }
+
+    #print-area table.bp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2px;
+    }
+
+    #print-area table.bp-table th {
+      background: #f1f5f9;
+      color: var(--bp-navy);
+      font-size: 7px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4.5px 5.5px;
+      border: 1px solid var(--bp-line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    #print-area table.bp-table td {
+      padding: 4.2px 5.5px;
+      border: 1px solid var(--bp-line-soft);
+      vertical-align: middle;
+      line-height: 1.28;
+    }
+
+    #print-area table.bp-table.bp-work-order-table td {
+      font-size: 7.8px;
+      vertical-align: top;
+      padding: 5px 5px;
+    }
+
+    #print-area table.bp-table tr.alt td {
+      background: #fafcff;
+    }
+
+    #print-area .bp-code-tag {
+      font-size: 7.4px;
+      font-weight: 700;
+      color: var(--bp-navy);
+      white-space: nowrap;
+    }
+
+    #print-area .bp-note-inline {
+      font-size: 7px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    #print-area .bp-note-inline strong {
+      color: #475569;
+    }
+
+    #print-area .bp-st-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 6px;
+      font-size: 6.8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border: 1px solid;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-st-pill.ok { background: var(--bp-ok-bg); border-color: var(--bp-ok-bd); color: var(--bp-ok-tx); }
+    #print-area .bp-st-pill.warn { background: var(--bp-warn-bg); border-color: var(--bp-warn-bd); color: var(--bp-warn-tx); }
+    #print-area .bp-st-pill.bad { background: var(--bp-bad-bg); border-color: var(--bp-bad-bd); color: var(--bp-bad-tx); }
+    #print-area .bp-st-pill.exc { background: var(--bp-exc-bg); border-color: var(--bp-exc-bd); color: var(--bp-exc-tx); }
+    #print-area .bp-st-pill.open { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+    #print-area .bp-st-pill.proc { background: var(--bp-warn-bg); border-color: var(--bp-warn-bd); color: var(--bp-warn-tx); }
+    #print-area .bp-st-pill.pend { background: #f8fafc; border-color: #94a3b8; color: #475569; }
+
+    #print-area .bp-kpi-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    #print-area .bp-kpi-bar {
+      flex: 1;
+      height: 5px;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    #print-area .bp-kpi-bar > i {
+      display: block;
+      height: 100%;
+    }
+
+    #print-area .bp-priority-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    #print-area .bp-prio-card {
+      border: 1px solid var(--bp-line);
+      border-left: 3px solid var(--bp-bad-bd);
+      padding: 5px 7px;
+      background: #ffffff;
+    }
+
+    #print-area .bp-prio-card.warn {
+      border-left-color: var(--bp-warn-bd);
+    }
+
+    #print-area .bp-prio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-size: 6.8px;
+      font-weight: 800;
+      color: var(--bp-navy);
+      margin-bottom: 2px;
+    }
+
+    #print-area .bp-prio-gap {
+      color: var(--bp-bad-tx);
+      background: var(--bp-bad-bg);
+      border: 1px solid #fecaca;
+      padding: 0 4px;
+      font-size: 6.3px;
+      white-space: nowrap;
+    }
+
+    #print-area .bp-prio-card.warn .bp-prio-gap {
+      color: var(--bp-warn-tx);
+      background: var(--bp-warn-bg);
+      border-color: #fde68a;
+    }
+
+    #print-area .bp-prio-title {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: var(--bp-ink);
+      line-height: 1.25;
+    }
+
+    #print-area .bp-prio-sub {
+      font-size: 6.7px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.22;
+    }
+
+    #print-area .bp-ev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    #print-area .bp-ev-card {
+      border: 1px solid var(--bp-line);
+      padding: 5.5px 8px;
+      background: #fafcff;
+    }
+
+    #print-area .bp-ev-code {
+      font-size: 6.8px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    #print-area .bp-ev-val {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--bp-ink);
+      word-break: break-word;
+    }
+
+    #print-area .bp-ev-link {
+      color: var(--bp-blue);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    #print-area .bp-note-row {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      border: 1px solid var(--bp-line-soft);
+      margin-bottom: -1px;
+      font-size: 8.1px;
+    }
+
+    #print-area .bp-note-row-lbl {
+      background: #f1f5f9;
+      border-right: 1px solid var(--bp-line-soft);
+      padding: 5.5px 8px;
+      font-weight: 700;
+      font-size: 7.3px;
+      color: var(--bp-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #print-area .bp-note-row-val {
+      padding: 5.5px 8px;
+      line-height: 1.38;
+      color: var(--bp-ink);
+      background: #ffffff;
+      white-space: pre-wrap;
+    }
+
+    #print-area .bp-note-row-val.highlight {
+      border-left: 3px solid var(--bp-blue);
+      background: #f8fbff;
+    }
+
+    #print-area .bp-note-row-val.empty-pen {
+      min-height: 28px;
+      background-image: repeating-linear-gradient(to bottom, transparent, transparent 15px, #e2e8f0 16px);
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    #print-area .bp-th-sub-punish {
+      font-size: 5.8px;
+      font-weight: 700;
+      color: var(--bp-bad-tx);
+      text-transform: none;
+      letter-spacing: 0.01em;
+      margin-top: 1px;
+      line-height: 1.15;
+    }
+
+    #print-area .bp-punish-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    #print-area .bp-punish-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      align-self: flex-start;
+      padding: 1px 4px;
+      font-size: 5.9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--bp-bad-bg);
+      border: 1px solid #fca5a5;
+      color: var(--bp-bad-tx);
+      text-transform: uppercase;
+    }
+
+    #print-area .bp-punish-text {
+      font-size: 7.1px;
+      line-height: 1.28;
+      color: #7f1d1d;
+    }
+
+    #print-area .bp-punish-blank {
+      min-height: 24px;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 2px;
+      font-size: 6.3px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    #print-area .bp-punish-policy-box {
+      margin-top: 6px;
+      padding: 5px 8px;
+      border: 1px solid #fecaca;
+      border-left: 3px solid var(--bp-bad-bd);
+      background: var(--bp-bad-bg);
+      font-size: 6.9px;
+      color: #7f1d1d;
+      line-height: 1.35;
+    }
+
+    #print-area .bp-wk-box {
+      width: 11px;
+      height: 11px;
+      border: 1.2px solid var(--bp-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      background: #ffffff;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1;
+      color: #065f46;
+    }
+
+    #print-area .bp-chk-col {
+      text-align: center !important;
+      width: 24px;
+      padding: 4px 2px !important;
+      vertical-align: middle !important;
+    }
+
+    #print-area .bp-titleblock {
+      margin-top: auto;
+      border-top: 1.5px solid var(--bp-navy);
+    }
+
+    #print-area .bp-tb-scale-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--bp-navy);
+      font-size: 7.2px;
+    }
+
+    #print-area .bp-tb-scale-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #print-area .bp-sc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+    }
+
+    #print-area .bp-sc-dot {
+      width: 7px;
+      height: 7px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    #print-area .bp-tb-sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.72fr;
+    }
+
+    #print-area .bp-tb-sign-cell {
+      padding: 7px 12px;
+      border-right: 1px solid var(--bp-navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #print-area .bp-tb-sign-cell:last-child {
+      border-right: none;
+      padding: 7px 10px;
+      background: #f8fafc;
+    }
+
+    #print-area .bp-sign-role {
+      font-size: 7px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+    }
+
+    #print-area .bp-sign-space {
+      height: 52px;
+      border-bottom: 1px solid var(--bp-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 5px;
+      background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px);
+      background-size: 10px 10px;
+    }
+
+    #print-area .bp-sign-space img {
+      max-height: 48px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    #print-area .bp-sign-name {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--bp-navy);
+    }
+
+    #print-area .bp-sign-sub {
+      font-size: 7.2px;
+      color: #64748b;
+    }
+
+    #print-area .bp-doc-stamp-row {
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--bp-line-soft);
+    }
+    #print-area .bp-doc-stamp-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    #print-area .bp-page-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5px 10px;
+      border-top: 1px solid var(--bp-line-soft);
+      background: #f8fafc;
+      font-size: 6.9px;
+      color: #64748b;
+    }
+
     /* Crisp A4 2-page PDF print layout */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm 11mm;
+        margin: 0;
       }
       html, body {
+        margin: 0 !important;
+        padding: 0 !important;
         background: #ffffff !important;
         color: #0f172a !important;
-        font-size: 10.5px;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -103,7 +962,13 @@
       }
       #print-area {
         display: block !important;
-        width: 100% !important;
+        width: 210mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+      }
+      #print-area * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .print-page-break {
         page-break-before: always;
@@ -113,6 +978,12 @@
         page-break-inside: avoid;
         break-inside: avoid;
       }
+      #print-area .bp-header { grid-template-columns: 1.55fr 1fr !important; }
+      #print-area .bp-hero { grid-template-columns: 1.05fr 1.45fr !important; }
+      #print-area .bp-pillar-grid { grid-template-columns: repeat(3, 1fr) !important; }
+      #print-area .bp-priority-grid { grid-template-columns: repeat(3, 1fr) !important; }
+      #print-area .bp-ev-grid { grid-template-columns: 1fr 1fr !important; }
+      #print-area .bp-tb-sign-grid { grid-template-columns: 1fr 1fr 0.72fr !important; }
     }
   </style>
 </head>
@@ -697,7 +1568,10 @@
                 <th class="py-2 px-2.5">Deskripsi Penugasan</th>
                 <th class="py-2 px-2.5 w-40">Deadline</th>
                 <th class="py-2 px-2.5 w-40">Status</th>
-                <th class="py-2 px-2.5 w-48">Keterangan / Konsekuensi</th>
+                <th class="py-2 px-2.5 w-52">
+                  Keterangan / Konsekuensi
+                  <div class="text-[9.5px] font-semibold normal-case tracking-normal text-red-600 mt-0.5">Punishment jika tidak selesai</div>
+                </th>
                 <th class="py-2 px-2 w-12 text-center"></th>
               </tr>
             </thead>
@@ -756,6 +1630,34 @@
                 class="text-[11px] font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg transition">Hapus</button>
             </div>
             <canvas id="sig-pt" class="sig-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Opsi Tampilan Cetak PDF (Technical Blueprint) -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ftl-navy flex items-center gap-1.5">
+              <i data-lucide="layout-template" class="w-3.5 h-3.5 text-ftl-blue"></i>
+              Pengaturan Cetak PDF — Technical Blueprint (Opsi B)
+            </span>
+            <span class="text-[10.5px] text-slate-500">Tersimpan otomatis untuk semua PT</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-700 font-semibold">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="opt-pdf-recom" type="checkbox" checked onchange="updatePrintOpt('showTop3AndWeekly', this.checked)"
+                class="rounded border-slate-300 text-ftl-blue focus:ring-ftl-blue" />
+              <span>Top 3 Prioritas &amp; cek M1–M4</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="opt-pdf-hide-empty" type="checkbox" checked onchange="updatePrintOpt('hideEmptyNotes', this.checked)"
+                class="rounded border-slate-300 text-ftl-blue focus:ring-ftl-blue" />
+              <span>Sembunyikan catatan kosong</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="opt-pdf-short-link" type="checkbox" checked onchange="updatePrintOpt('shortMbpLink', this.checked)"
+                class="rounded border-slate-300 text-ftl-blue focus:ring-ftl-blue" />
+              <span>Ringkas link Google Sheets MBP</span>
+            </label>
           </div>
         </div>
 
@@ -1686,6 +2588,12 @@
       C: 65
     };
 
+    const DEFAULT_PRINT_OPTS = {
+      showTop3AndWeekly: true,
+      hideEmptyNotes: true,
+      shortMbpLink: true
+    };
+
     const DEFAULT_MONITORING_ITEMS = [
       { id: 'mbp', label: 'Memiliki MBP pribadi dan monitoring dengan baik', weight: 5 },
       { id: 'commit', label: 'Monitoring & konsistensi Commit PT', weight: 4 },
@@ -1888,7 +2796,8 @@
         roster: state.roster,
         quickTasks: getQuickTasks(),
         weights: state.weights,
-        grades: state.grades
+        grades: state.grades,
+        printOpts: getPrintOpts()
       };
     }
 
@@ -2089,6 +2998,7 @@
           monitoringItems: DEFAULT_MONITORING_ITEMS.map(it => ({ ...it }))
         },
         grades: { ...DEFAULT_GRADES },
+        printOpts: { ...DEFAULT_PRINT_OPTS },
         reports
       };
     }
@@ -2244,6 +3154,15 @@
           B: Number(cfg.grades.B ?? DEFAULT_GRADES.B),
           C: Number(cfg.grades.C ?? DEFAULT_GRADES.C)
         };
+      }
+      if (cfg.printOpts && typeof cfg.printOpts === 'object') {
+        state.printOpts = {
+          showTop3AndWeekly: cfg.printOpts.showTop3AndWeekly !== false,
+          hideEmptyNotes: cfg.printOpts.hideEmptyNotes !== false,
+          shortMbpLink: cfg.printOpts.shortMbpLink !== false
+        };
+      } else if (!state.printOpts) {
+        state.printOpts = { ...DEFAULT_PRINT_OPTS };
       }
       const activeList = getActiveRoster();
       if (activeList.length && !state.roster.some(r => r.id === activePTId)) {
@@ -2423,6 +3342,8 @@
         p1Max: wP1,
         p2: Math.round(p2 * 10) / 10,
         p2Max: wP2Total,
+        p2Earned: Math.round(earnedW * 10) / 10,
+        p2Active: Math.round(activeW * 10) / 10,
         p3: Math.round(p3 * 10) / 10,
         p3Max: wP3,
         total,
@@ -2884,6 +3805,7 @@
       renderQuickTaskChips();
       renderFormAssignments(rep);
       document.getElementById('form-grade-cards').innerHTML = renderGradeLegendHtml(false);
+      syncPrintOptsUI();
       refreshLiveScoreUI();
       safeCreateIcons();
     }
@@ -3032,7 +3954,7 @@
             <td class="py-2 px-2.5 align-top">
               <input type="text" value="${escapeHtml(t.note || '')}"
                 onchange="updateAssignField('${escapeHtml(t.id)}', 'note', this.value)"
-                placeholder="Konsekuensi / catatan..."
+                placeholder="Punishment jika lewat deadline..."
                 class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5" />
             </td>
             <td class="py-2 px-2 align-top text-center">
@@ -4032,238 +4954,54 @@
 
       const warnEl = document.getElementById('weight-warning');
       if (totalW !== 100) {
-        warnEl.textContent = `Total bobot saat ini = ${totalW} (idealnya tepat 100). Nilai akhir otomatis dinormalisasi ke skala 100.`;
+        warnEl.textContent = `Total bobot saat ini = ${totalW} (bukan 100). Skor akhir tetap otomatis dinormalisasi ke skala 0–100.`;
         warnEl.classList.remove('hidden');
       } else {
         warnEl.classList.add('hidden');
       }
 
-      document.getElementById('item-weights-list').innerHTML = w.monitoringItems.map(it => `
-        <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-200">
-          <span class="truncate font-medium text-slate-700">${escapeHtml(it.label)}</span>
-          <input type="number" min="0" max="20" value="${it.weight}" onchange="updateItemWeight('${escapeHtml(it.id)}', this.value)"
-            class="w-16 text-center font-bold border border-slate-300 rounded px-1.5 py-0.5 bg-white tabular-nums" />
+      document.getElementById('item-weights-list').innerHTML = w.monitoringItems.map((it, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+          <span class="text-xs text-slate-700 font-medium leading-snug"><span class="font-bold text-slate-400 mr-1">${idx + 1}.</span>${escapeHtml(it.label)}</span>
+          <input type="number" min="0" max="50" step="1" value="${it.weight}"
+            onchange="updateItemWeight('${escapeHtml(it.id)}', this.value)"
+            class="w-16 text-xs font-bold text-center tabular-nums border border-slate-300 rounded-lg py-1 bg-white shrink-0" />
         </div>
       `).join('');
 
       document.getElementById('g-a').value = state.grades.A;
       document.getElementById('g-b').value = state.grades.B;
       document.getElementById('g-c').value = state.grades.C;
+
       renderGSheetsSettingsUI();
       safeCreateIcons();
     }
 
-    function updatePT(id, field, val) {
-      const pt = state.roster.find(r => r.id === id);
-      if (!pt) return;
-      if (field === 'name') {
-        const clean = String(val || '').trim();
-        if (!clean) {
-          showToast('Nama trainer tidak boleh kosong.', 'error');
-          renderSettingsTab();
-          return;
-        }
-        pt.name = clean;
-      } else if (field === 'phone') {
-        pt.phone = String(val || '').replace(/[^0-9]/g, '');
-      } else {
-        pt[field] = Math.max(0, Number(val) || 0);
+    function updateClubSetting(key, val) {
+      const cleaned = String(val || '').trim();
+      if (key === 'clubName') {
+        state.clubName = cleaned || DEFAULT_CLUB_NAME;
+        refreshClubBrandingUI();
+      } else if (key === 'defaultEvaluator') {
+        state.defaultEvaluator = cleaned || DEFAULT_EVALUATOR;
       }
       scheduleSaveConfig(true);
-      showToast('Data staf PT disimpan.', 'success');
-    }
-
-    function sortRosterAZ() {
-      state.roster.sort((a, b) => a.name.localeCompare(b.name, 'id', { sensitivity: 'base' }));
-      scheduleSaveConfig(true);
-      renderSettingsTab();
-      showToast('Daftar trainer diurutkan A–Z.', 'info');
-    }
-
-    function togglePTActive(ptId) {
-      const pt = state.roster.find(r => r.id === ptId);
-      if (!pt) return;
-      const nextActive = pt.active === false;
-      if (!nextActive && getActiveRoster().length <= 1) {
-        showToast('Minimal harus ada 1 trainer aktif.', 'error');
-        return;
-      }
-      pt.active = nextActive;
-      if (!nextActive && activePTId === pt.id) {
-        const firstActive = getActiveRoster()[0];
-        if (firstActive) activePTId = firstActive.id;
-      }
-      scheduleSaveConfig(true);
-      renderSettingsTab();
-      updateOverdueBadges();
-      showToast(nextActive ? `${pt.name} diaktifkan kembali.` : `${pt.name} dinonaktifkan (riwayat tetap aman).`, 'success');
-    }
-
-    function openPTModal(ptId = null) {
-      editingPTId = ptId;
-      const isEdit = Boolean(ptId);
-      const pt = isEdit ? state.roster.find(r => r.id === ptId) : null;
-      document.getElementById('pt-modal-title').textContent = isEdit ? 'Edit Data Staf Trainer' : 'Tambah Staf Personal Trainer';
-      document.getElementById('ptm-name').value = pt ? pt.name : '';
-      document.getElementById('ptm-phone').value = pt ? (pt.phone || '') : '628';
-      document.getElementById('ptm-target-pts').value = pt ? pt.defaultTargetPoints : 1800;
-      document.getElementById('ptm-target-cond').value = pt ? pt.defaultTargetConduct : 80;
-      document.getElementById('ptm-status').value = pt && pt.active === false ? 'inactive' : 'active';
-      document.getElementById('pt-modal').classList.remove('hidden');
-      safeCreateIcons();
-      setTimeout(() => document.getElementById('ptm-name').focus(), 60);
-    }
-
-    function closePTModal() {
-      document.getElementById('pt-modal').classList.add('hidden');
-      editingPTId = null;
-    }
-
-    function savePTModal(event) {
-      event.preventDefault();
-      const name = document.getElementById('ptm-name').value.trim();
-      const phone = document.getElementById('ptm-phone').value.replace(/[^0-9]/g, '');
-      const defaultTargetPoints = Math.max(0, Number(document.getElementById('ptm-target-pts').value) || 0);
-      const defaultTargetConduct = Math.max(0, Number(document.getElementById('ptm-target-cond').value) || 0);
-      const isActive = document.getElementById('ptm-status').value === 'active';
-
-      if (!name) {
-        showToast('Nama lengkap trainer wajib diisi.', 'error');
-        return;
-      }
-
-      if (editingPTId) {
-        const pt = state.roster.find(r => r.id === editingPTId);
-        if (!pt) return;
-        if (!isActive && pt.active !== false && getActiveRoster().length <= 1) {
-          showToast('Minimal harus ada 1 trainer aktif.', 'error');
-          return;
-        }
-        pt.name = name;
-        pt.phone = phone;
-        pt.defaultTargetPoints = defaultTargetPoints;
-        pt.defaultTargetConduct = defaultTargetConduct;
-        pt.active = isActive;
-        scheduleSaveConfig(true);
-        showToast(`Data trainer "${name}" berhasil diperbarui.`, 'success');
-      } else {
-        const newId = uid('pt');
-        state.roster.push({
-          id: newId,
-          name,
-          phone,
-          defaultTargetPoints,
-          defaultTargetConduct,
-          active: isActive
-        });
-        if (isActive) {
-          activePTId = newId;
-          const newRep = ensureReport(newId);
-          newRep.pointsTarget = defaultTargetPoints;
-          newRep.conductTarget = defaultTargetConduct;
-          scheduleSaveReport(newId, state.period, true);
-        }
-        scheduleSaveConfig(true);
-        showToast(`Trainer baru "${name}" berhasil ditambahkan!`, 'success');
-      }
-
-      closePTModal();
-      switchTab(activeTab);
-    }
-
-    function openDeletePTModal(id) {
-      if (state.roster.length <= 1) {
-        showToast('Minimal harus ada 1 Personal Trainer.', 'error');
-        return;
-      }
-      const pt = state.roster.find(r => r.id === id);
-      if (!pt) return;
-      deletingPTId = id;
-      document.getElementById('delete-pt-desc').innerHTML = `Apa tindakan yang diinginkan untuk <strong>${escapeHtml(pt.name)}</strong>? Nonaktifkan disarankan agar riwayat rapor bulan lalu tidak hilang.`;
-      document.getElementById('delete-pt-modal').classList.remove('hidden');
-      safeCreateIcons();
-    }
-
-    function closeDeletePTModal() {
-      document.getElementById('delete-pt-modal').classList.add('hidden');
-      deletingPTId = null;
-    }
-
-    function executeArchivePT() {
-      if (!deletingPTId) return;
-      const pt = state.roster.find(r => r.id === deletingPTId);
-      if (!pt) return closeDeletePTModal();
-      if (pt.active !== false && getActiveRoster().length <= 1) {
-        showToast('Minimal harus ada 1 trainer aktif.', 'error');
-        return closeDeletePTModal();
-      }
-      pt.active = false;
-      if (activePTId === pt.id) {
-        const firstActive = getActiveRoster()[0];
-        if (firstActive) activePTId = firstActive.id;
-      }
-      scheduleSaveConfig(true);
-      closeDeletePTModal();
-      switchTab(activeTab);
-      showToast(`${pt.name} dinonaktifkan. Riwayat rapor tetap aman di arsip.`, 'success');
-    }
-
-    async function executeDeletePTPermanent() {
-      if (!deletingPTId) return;
-      const pt = state.roster.find(r => r.id === deletingPTId);
-      if (!pt) return closeDeletePTModal();
-      if (getActiveRoster().length <= 1 && pt.active !== false) {
-        showToast('Minimal harus ada 1 trainer aktif.', 'error');
-        return closeDeletePTModal();
-      }
-      const removedId = pt.id;
-      const removedName = pt.name;
-      state.roster = state.roster.filter(r => r.id !== removedId);
-      Object.keys(state.reports || {}).forEach(p => {
-        if (state.reports[p]?.[removedId]) delete state.reports[p][removedId];
-      });
-      if (activePTId === removedId) {
-        const firstActive = getActiveRoster()[0] || state.roster[0];
-        if (firstActive) activePTId = firstActive.id;
-      }
-      closeDeletePTModal();
-      scheduleSaveConfig(true);
-      if (isGSheetsAutoSync()) {
-        deletePTFromGSheets(removedId);
-      }
-      if (window.__ftlCloud?.isReady()) {
-        try {
-          await window.__ftlCloud.deleteReportsForPT(removedId);
-        } catch (err) {
-          console.warn('Error deleting PT reports:', err);
-        }
-      }
-      switchTab(activeTab);
-      showToast(`${removedName} dihapus permanen beserta seluruh rapornya.`, 'info');
-    }
-
-    function updateClubSetting(field, val) {
-      const clean = String(val || '').trim();
-      if (!clean) return;
-      state[field] = clean;
-      refreshClubBrandingUI();
-      scheduleSaveConfig(true);
-      showToast('Pengaturan identitas club diperbarui.', 'success');
+      showToast('Identitas evaluasi diperbarui.', 'success');
     }
 
     function addQuickTask() {
       const inp = document.getElementById('new-quick-task');
-      const val = (inp?.value || '').trim();
-      if (!val) {
-        showToast('Tulis deskripsi template tugas dulu.', 'info');
+      const txt = (inp?.value || '').trim();
+      if (!txt) {
+        showToast('Tulis deskripsi template tugas terlebih dahulu.', 'info');
         return;
       }
       if (!Array.isArray(state.quickTasks)) state.quickTasks = [...QUICK_TASK_TEMPLATES];
-      state.quickTasks.push(val);
-      inp.value = '';
+      state.quickTasks.push(txt);
+      if (inp) inp.value = '';
       scheduleSaveConfig(true);
       renderSettingsTab();
-      showToast('Template tugas ditambahkan.', 'success');
+      showToast('Template tugas berhasil ditambahkan.', 'success');
     }
 
     function removeQuickTask(idx) {
@@ -4274,15 +5012,230 @@
       showToast('Template tugas dihapus.', 'info');
     }
 
+    function updatePT(ptId, field, value) {
+      const pt = state.roster.find(r => r.id === ptId);
+      if (!pt) return;
+      if (field === 'name') {
+        const cleaned = String(value || '').trim();
+        if (!cleaned) {
+          showToast('Nama trainer tidak boleh kosong.', 'error');
+          renderSettingsTab();
+          return;
+        }
+        pt.name = cleaned;
+      } else if (field === 'phone') {
+        pt.phone = String(value || '').trim();
+      } else if (field === 'defaultTargetPoints' || field === 'defaultTargetConduct') {
+        pt[field] = Math.max(0, Number(value) || 0);
+      }
+      scheduleSaveConfig(true);
+      showToast('Data trainer diperbarui.', 'success');
+    }
+
+    function togglePTActive(ptId) {
+      const pt = state.roster.find(r => r.id === ptId);
+      if (!pt) return;
+      const willBeActive = pt.active === false;
+      if (!willBeActive && getActiveRoster().length <= 1) {
+        showToast('Minimal harus ada 1 Personal Trainer aktif.', 'error');
+        return;
+      }
+      pt.active = willBeActive;
+      if (!willBeActive && activePTId === ptId) {
+        const nextActive = getActiveRoster()[0];
+        if (nextActive) activePTId = nextActive.id;
+      }
+      scheduleSaveConfig(true);
+      renderSettingsTab();
+      updateOverdueBadges();
+      showToast(`${pt.name} sekarang berstatus ${willBeActive ? 'Aktif' : 'Nonaktif'}.`, 'info');
+    }
+
+    function sortRosterAZ() {
+      state.roster.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      scheduleSaveConfig(true);
+      renderSettingsTab();
+      showToast('Daftar staf diurutkan A–Z.', 'info');
+    }
+
+    function openPTModal(ptId = null) {
+      editingPTId = ptId || null;
+      const titleEl = document.getElementById('pt-modal-title');
+      const nameEl = document.getElementById('ptm-name');
+      const phoneEl = document.getElementById('ptm-phone');
+      const ptsEl = document.getElementById('ptm-target-pts');
+      const condEl = document.getElementById('ptm-target-cond');
+      const statusEl = document.getElementById('ptm-status');
+
+      if (editingPTId) {
+        const pt = state.roster.find(r => r.id === editingPTId);
+        if (!pt) return;
+        titleEl.textContent = 'Edit Staf Personal Trainer';
+        nameEl.value = pt.name || '';
+        phoneEl.value = pt.phone || '';
+        ptsEl.value = Number(pt.defaultTargetPoints) || 1800;
+        condEl.value = Number(pt.defaultTargetConduct) || 80;
+        statusEl.value = pt.active === false ? 'inactive' : 'active';
+      } else {
+        titleEl.textContent = 'Tambah Staf Personal Trainer';
+        nameEl.value = '';
+        phoneEl.value = '';
+        ptsEl.value = 1800;
+        condEl.value = 80;
+        statusEl.value = 'active';
+      }
+      document.getElementById('pt-modal').classList.remove('hidden');
+      safeCreateIcons();
+      setTimeout(() => nameEl.focus(), 50);
+    }
+
+    function closePTModal() {
+      document.getElementById('pt-modal').classList.add('hidden');
+      editingPTId = null;
+    }
+
+    function savePTModal(event) {
+      event.preventDefault();
+      const name = (document.getElementById('ptm-name').value || '').trim();
+      const phone = (document.getElementById('ptm-phone').value || '').trim();
+      const targetPts = Math.max(0, Number(document.getElementById('ptm-target-pts').value) || 0);
+      const targetCond = Math.max(0, Number(document.getElementById('ptm-target-cond').value) || 0);
+      const isActive = document.getElementById('ptm-status').value !== 'inactive';
+
+      if (!name) {
+        showToast('Nama lengkap trainer wajib diisi.', 'error');
+        return;
+      }
+
+      if (editingPTId) {
+        const pt = state.roster.find(r => r.id === editingPTId);
+        if (!pt) return;
+        if (!isActive && pt.active !== false && getActiveRoster().length <= 1) {
+          showToast('Minimal harus ada 1 Personal Trainer aktif.', 'error');
+          return;
+        }
+        pt.name = name;
+        pt.phone = phone;
+        pt.defaultTargetPoints = targetPts;
+        pt.defaultTargetConduct = targetCond;
+        pt.active = isActive;
+        if (!isActive && activePTId === pt.id) {
+          const fallback = getActiveRoster()[0];
+          if (fallback) activePTId = fallback.id;
+        }
+        scheduleSaveConfig(true);
+        showToast(`Data trainer ${name} diperbarui.`, 'success');
+      } else {
+        const newPt = {
+          id: uid('pt'),
+          name,
+          phone,
+          defaultTargetPoints: targetPts || 1800,
+          defaultTargetConduct: targetCond || 80,
+          active: isActive
+        };
+        state.roster.push(newPt);
+        ensureReport(newPt.id, state.period);
+        scheduleSaveConfig(true);
+        scheduleSaveReport(newPt.id, state.period, true);
+        if (isActive) activePTId = newPt.id;
+        showToast(`Trainer ${name} berhasil ditambahkan.`, 'success');
+      }
+
+      closePTModal();
+      if (activeTab === 'dashboard') renderDashboard();
+      else if (activeTab === 'form') renderFormPT();
+      else if (activeTab === 'assignments') renderAssignmentsTab();
+      else if (activeTab === 'settings') renderSettingsTab();
+      updateOverdueBadges();
+    }
+
+    function openDeletePTModal(ptId) {
+      const pt = state.roster.find(r => r.id === ptId);
+      if (!pt) return;
+      deletingPTId = ptId;
+      const periodCount = Object.keys(state.reports || {}).filter(p => state.reports[p]?.[ptId]).length;
+      document.getElementById('delete-pt-desc').textContent = `Anda akan menonaktifkan atau menghapus "${pt.name}" (${periodCount} rapor periode tersimpan). Pilih tindakan yang paling aman:`;
+      document.getElementById('delete-pt-modal').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeDeletePTModal() {
+      document.getElementById('delete-pt-modal').classList.add('hidden');
+      deletingPTId = null;
+    }
+
+    function executeArchivePT() {
+      const pt = state.roster.find(r => r.id === deletingPTId);
+      if (!pt) return closeDeletePTModal();
+      if (pt.active !== false && getActiveRoster().length <= 1) {
+        showToast('Minimal harus ada 1 Personal Trainer aktif.', 'error');
+        return closeDeletePTModal();
+      }
+      pt.active = false;
+      if (activePTId === pt.id) {
+        const nextActive = getActiveRoster()[0];
+        if (nextActive) activePTId = nextActive.id;
+      }
+      scheduleSaveConfig(true);
+      closeDeletePTModal();
+      if (activeTab === 'dashboard') renderDashboard();
+      else if (activeTab === 'form') renderFormPT();
+      else if (activeTab === 'assignments') renderAssignmentsTab();
+      else if (activeTab === 'settings') renderSettingsTab();
+      updateOverdueBadges();
+      showToast(`${pt.name} dinonaktifkan. Riwayat rapor lama tetap aman.`, 'info');
+    }
+
+    function executeDeletePTPermanent() {
+      if (!deletingPTId) return closeDeletePTModal();
+      if (state.roster.length <= 1) {
+        showToast('Minimal harus ada 1 Personal Trainer tersisa di daftar.', 'error');
+        return closeDeletePTModal();
+      }
+      const deletedId = deletingPTId;
+      const pt = state.roster.find(r => r.id === deletedId);
+      const deletedName = pt ? pt.name : deletedId;
+
+      state.roster = state.roster.filter(r => r.id !== deletedId);
+      Object.keys(state.reports || {}).forEach(p => {
+        if (state.reports[p] && deletedId in state.reports[p]) {
+          delete state.reports[p][deletedId];
+        }
+      });
+
+      if (activePTId === deletedId) {
+        const fallback = getActiveRoster()[0] || state.roster[0];
+        if (fallback) activePTId = fallback.id;
+      }
+
+      persistToLocalStorage();
+      scheduleSaveConfig(true);
+      if (isGSheetsAutoSync()) deletePTFromGSheets(deletedId);
+      if (window.__ftlCloud?.isReady()) {
+        window.__ftlCloud.deleteReportsForPT(deletedId).catch(err => console.warn('deleteReportsForPT error:', err));
+      }
+
+      closeDeletePTModal();
+      if (activeTab === 'dashboard') renderDashboard();
+      else if (activeTab === 'form') renderFormPT();
+      else if (activeTab === 'assignments') renderAssignmentsTab();
+      else if (activeTab === 'settings') renderSettingsTab();
+      updateOverdueBadges();
+      showToast(`${deletedName} beserta seluruh rapornya dihapus permanen.`, 'success');
+    }
+
     function updatePillarWeight(key, val) {
       state.weights[key] = Math.max(0, Math.min(100, Number(val) || 0));
       scheduleSaveConfig(true);
       renderSettingsTab();
+      showToast('Bobot pilar diperbarui.', 'info');
     }
 
     function updateItemWeight(itemId, val) {
-      const it = state.weights.monitoringItems.find(x => x.id === itemId);
-      if (it) it.weight = Math.max(0, Math.min(30, Number(val) || 0));
+      const item = (state.weights.monitoringItems || []).find(it => it.id === itemId);
+      if (!item) return;
+      item.weight = Math.max(0, Math.min(50, Number(val) || 0));
       scheduleSaveConfig(true);
       renderSettingsTab();
     }
@@ -4296,51 +5249,75 @@
       state.grades = { ...DEFAULT_GRADES };
       scheduleSaveConfig(true);
       renderSettingsTab();
-      showToast('Bobot & ambang Grade dikembalikan ke default.', 'success');
+      showToast('Bobot & ambang grade dikembalikan ke default.', 'success');
     }
 
     function updateGradeThreshold(gradeKey, val) {
-      const n = Math.max(1, Math.min(100, Number(val) || 1));
-      state.grades[gradeKey] = n;
+      let num = Math.round(Number(val) || 0);
+      num = Math.max(1, Math.min(100, num));
+      const gA = Number(state.grades.A ?? 90);
+      const gB = Number(state.grades.B ?? 80);
+      const gC = Number(state.grades.C ?? 65);
+
+      if (gradeKey === 'A') {
+        state.grades.A = Math.max(gB + 1, Math.min(100, num));
+      } else if (gradeKey === 'B') {
+        state.grades.B = Math.max(gC + 1, Math.min(gA - 1, num));
+      } else if (gradeKey === 'C') {
+        state.grades.C = Math.max(1, Math.min(gB - 1, num));
+      }
       scheduleSaveConfig(true);
-      showToast(`Ambang Grade ${gradeKey} diubah ke ${n}.`, 'success');
+      renderSettingsTab();
+      showToast(`Ambang Grade ${gradeKey} diperbarui.`, 'info');
     }
 
-    // ================= MODALS: RUBRIK, RESET, WHATSAPP =================
+    // ================= MODALS: RUBRIK, WHATSAPP & RESET =================
     function openRubrikModal() {
-      const wP1 = state.weights.performance;
-      const items = state.weights.monitoringItems || DEFAULT_MONITORING_ITEMS;
-      const wP2 = items.reduce((a, b) => a + Number(b.weight || 0), 0);
-      const wP3 = state.weights.assignment;
+      const wP1 = Number(state.weights.performance ?? 40);
+      const wP2 = (state.weights.monitoringItems || []).reduce((sum, it) => sum + Number(it.weight || 0), 0);
+      const wP3 = Number(state.weights.assignment ?? 15);
       const totalW = wP1 + wP2 + wP3;
+      const gA = state.grades.A;
+      const gB = state.grades.B;
+      const gC = state.grades.C;
 
       document.getElementById('rubrik-modal-body').innerHTML = `
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
-          <div class="font-bold text-ftl-navy">1. KPI &amp; Performa (Bobot ${wP1})</div>
-          <ul class="list-disc pl-4 text-xs space-y-0.5 text-slate-600">
-            <li>Pencapaian Target Poin (maks 25): proporsional Aktual / Target (maks 100%).</li>
-            <li>Tren MoM (maks 10): naik &ge;10% = 10, naik 0–9,9% = 8, turun 0,1–10% = 5, turun &gt;10% = 2, belum ada data = 6 (netral).</li>
-            <li>Conduct Hours (maks 5): proporsional Aktual / Target (maks 100%).</li>
-          </ul>
+        <p class="leading-relaxed">Skor akhir dihitung otomatis pada skala <strong>0 – 100</strong> dari tiga pilar berikut (total bobot saat ini: <strong>${totalW}</strong>${totalW !== 100 ? ', otomatis dinormalisasi ke 100' : ''}):</p>
+        <div class="space-y-2">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="font-bold text-ftl-navy mb-1">1. KPI &amp; Perbandingan MoM (Bobot ${wP1})</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-slate-600">
+              <li>Pencapaian Target Poin Bulanan (porsi 25/40, maks 100%)</li>
+              <li>Tren MoM (porsi 10/40): &ge;+10% = 10, &ge;0% = 8, &ge;-10% = 5, &lt;-10% = 2, tanpa data bulan lalu = 6</li>
+              <li>Pencapaian Conduct Hours (porsi 5/40, maks 100%)</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="font-bold text-ftl-navy mb-1">2. Monitoring &amp; Administrasi Data PT (Bobot ${wP2})</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-slate-600">
+              <li><strong>Ya, Terdata Baik</strong> = 100% bobot item</li>
+              <li><strong>Tidak Lengkap</strong> = 50% bobot item</li>
+              <li><strong>Kurang</strong> = 0% bobot item</li>
+              <li><strong>Excluded (Kendala Sistem)</strong> = dikeluarkan dari pembagi agar adil</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="font-bold text-ftl-navy mb-1">3. Penugasan / Assignment &amp; Timeline (Bobot ${wP3})</div>
+            <ul class="list-disc pl-4 space-y-0.5 text-slate-600">
+              <li><strong>Selesai</strong> = 100%, <strong>Proses</strong> = 50%, <strong>Belum Mulai / Overdue</strong> = 0%</li>
+              <li>Jika tidak ada tugas tambahan pada bulan berjalan, skor penuh (${wP3}) diberikan.</li>
+            </ul>
+          </div>
         </div>
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
-          <div class="font-bold text-ftl-navy">2. Monitoring &amp; Administrasi (Bobot ${wP2})</div>
-          <ul class="list-disc pl-4 text-xs space-y-0.5 text-slate-600">
-            <li><strong>Ya, Terdata Baik</strong> = 100% bobot item.</li>
-            <li><strong>Tidak Lengkap</strong> = 50% bobot item.</li>
-            <li><strong>Kurang</strong> = 0% bobot item.</li>
-            <li>Jika <em>Workout Log</em> ditandai kendala sistem/error, item dikeluarkan dari pembagi skor agar penilaian tetap adil.</li>
-          </ul>
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3 text-ftl-navy">
+          <div class="font-bold mb-1">Ambang Grade Saat Ini (Batas Lulus &ge; ${gB}):</div>
+          <div class="grid grid-cols-2 gap-1 font-semibold text-xs">
+            <span>Grade A: ${gA} – 100 (Sangat Baik)</span>
+            <span>Grade B: ${gB} – ${gA - 1} (Baik)</span>
+            <span>Grade C: ${gC} – ${gB - 1} (Perlu Peningkatan)</span>
+            <span>Grade D: &lt; ${gC} (Kurang)</span>
+          </div>
         </div>
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
-          <div class="font-bold text-ftl-navy">3. Penugasan &amp; Timeline (Bobot ${wP3})</div>
-          <ul class="list-disc pl-4 text-xs space-y-0.5 text-slate-600">
-            <li><strong>Selesai</strong> = 100%, <strong>Proses</strong> = 50%, <strong>Belum Mulai / Overdue</strong> = 0%.</li>
-            <li>Jika tidak ada tugas terbuka, poin pilar diberikan penuh.</li>
-          </ul>
-        </div>
-        <div class="text-xs text-slate-500">Total bobot saat ini: <strong>${totalW}</strong> (selalu dinormalisasi ke skala 0–100).</div>
-        <div class="grid grid-cols-2 gap-2 pt-1">${renderGradeLegendHtml(true)}</div>
       `;
       document.getElementById('rubrik-modal').classList.remove('hidden');
       safeCreateIcons();
@@ -4350,105 +5327,41 @@
       document.getElementById('rubrik-modal').classList.add('hidden');
     }
 
-    function confirmReset(mode) {
-      pendingResetMode = mode;
-      const titleEl = document.getElementById('reset-modal-title');
-      const descEl = document.getElementById('reset-modal-desc');
-      if (mode === 'demo') {
-        titleEl.textContent = 'Muat Data Simulasi?';
-        descEl.textContent = 'Data saat ini akan diganti dengan contoh simulasi Desember 2026.';
-      } else if (mode === 'single_pt') {
-        const pt = state.roster.find(r => r.id === activePTId);
-        titleEl.textContent = 'Kosongkan Form Rapor Ini?';
-        descEl.textContent = `Semua isian rapor ${pt ? pt.name : 'PT ini'} pada periode ${getMonthLabel(state.period)} akan dikosongkan.`;
-      } else {
-        titleEl.textContent = 'Bersihkan Semua Data?';
-        descEl.textContent = 'Seluruh nilai rapor & penugasan akan dikosongkan menjadi form bersih siap isi data aktual.';
-      }
-      document.getElementById('reset-modal-confirm').onclick = executeReset;
-      document.getElementById('reset-modal').classList.remove('hidden');
-      safeCreateIcons();
-    }
-
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-      pendingResetMode = null;
-    }
-
-    async function executeReset() {
-      if (pendingResetMode === 'single_pt') {
-        const pt = state.roster.find(r => r.id === activePTId);
-        if (pt) {
-          state.reports[state.period][pt.id] = buildEmptyReport(pt, state.period, '');
-          scheduleSaveReport(pt.id, state.period, true);
-        }
-        closeResetModal();
-        renderFormPT();
-        requestAnimationFrame(() => resizeAllSignatures());
-        showToast('Form rapor PT berhasil dikosongkan.', 'success');
-        return;
-      }
-
-      state = pendingResetMode === 'demo' ? buildDemoState() : buildBlankState();
-      activePTId = (getActiveRoster()[0] || state.roster[0]).id;
-      persistToLocalStorage();
-      refreshClubBrandingUI();
-      document.getElementById('global-period').value = state.period;
-      document.getElementById('sim-banner').classList.toggle('hidden', !(state.isDemo && !state.simBannerDismissed));
-      closeResetModal();
-      switchTab(activeTab);
-
-      if (window.__ftlCloud?.isReady()) {
-        updateSyncStatus('saving');
-        try {
-          await window.__ftlCloud.replaceAll(getConfigPayload(), state.reports);
-          updateSyncStatus('saved');
-        } catch (err) {
-          updateSyncStatus('local');
-        }
-      }
-      const extraMsg = isGSheetsConfigured() ? ' Klik "Kirim Semua Data ke Sheet" jika ingin memperbarui Google Sheets.' : '';
-      showToast((state.isDemo ? 'Data simulasi dimuat ulang.' : 'Data berhasil dibersihkan.') + extraMsg, 'success');
-    }
-
-    function dismissSimBanner() {
-      state.simBannerDismissed = true;
-      scheduleSaveConfig(true);
-      document.getElementById('sim-banner').classList.add('hidden');
-    }
-
     function openWAModal(ptId) {
       const pt = state.roster.find(r => r.id === ptId);
       if (!pt) return;
       const rep = ensureReport(pt.id);
       const sc = calcReportScore(rep);
-
-      const taskLines = (rep.assignments || []).length
-        ? rep.assignments.map((t, i) => `${i + 1}. ${t.title} — *${t.status}* (DL: ${t.deadline || '-'})`).join('\n')
-        : '_Belum ada assignment aktif._';
-
       const momLine = sc.hasPrev
-        ? `${sc.momDelta >= 0 ? '+' : ''}${formatNum(sc.momDelta)} poin (${sc.momPct >= 0 ? '+' : ''}${sc.momPct.toFixed(1)}%)`
-        : 'Belum ada data bulan lalu';
+        ? `${sc.momDelta >= 0 ? '+' : ''}${formatNum(sc.momDelta)} (${sc.momPct >= 0 ? '+' : ''}${sc.momPct.toFixed(1)}%)`
+        : 'Belum ada pembanding';
+      const pendingTasks = (rep.assignments || []).filter(t => t.status !== 'Selesai');
+      const tasksText = pendingTasks.length
+        ? pendingTasks.map((t, i) => `${i + 1}. ${t.title} (DL: ${t.deadline || '-'}, Status: ${t.status})`).join('\n')
+        : 'Tidak ada tugas terbuka.';
 
       const msg = [
         `*RAPOR BULANAN PT — ${getClubName().toUpperCase()}*`,
-        `Periode: *${getMonthLabel(state.period)}*`,
-        `No. Dok: ${rep.docNo}`,
-        '',
-        `Halo *${pt.name}*, berikut ringkasan evaluasi bulan ini:`,
-        `• *Skor Akhir:* *${sc.total.toFixed(1)} / 100* (Grade *${sc.meta.grade}* — ${sc.meta.label})`,
-        `• *Rincian Pilar:* KPI ${sc.p1}/${sc.p1Max} | Admin ${sc.p2}/${sc.p2Max} | Tugas ${sc.p3}/${sc.p3Max}`,
-        `• *Poin Aktual:* ${formatNum(rep.pointsCurr)} / Target ${formatNum(rep.pointsTarget)} (${sc.targetPct.toFixed(1)}%)`,
-        `• *Perbandingan MoM:* ${momLine}`,
-        `• *Checklist Monitoring:* ${sc.countBaik} Baik | ${sc.countWarn} Perlu Peningkatan | ${sc.countKurang} Kurang`,
-        '',
-        '*Penugasan & Deadline:*',
-        taskLines,
-        '',
-        rep.notes?.coaching ? `*Catatan Coaching:* ${rep.notes.coaching}\n` : '',
-        `Terima kasih atas kerja kerasnya! — *${rep.evaluator || getDefaultEvaluator()}* (Fitness Manager)`
-      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+        `Periode: ${getMonthLabel(state.period)}`,
+        `No. Dokumen: ${rep.docNo}`,
+        `Nama PT: *${pt.name}*`,
+        ``,
+        `*Skor Akhir:* ${sc.total.toFixed(1)} / 100 (*Grade ${sc.meta.grade} — ${sc.meta.label}*)`,
+        `• KPI & MoM: ${sc.p1} / ${sc.p1Max}`,
+        `• Monitoring & Admin: ${sc.p2} / ${sc.p2Max}`,
+        `• Penugasan: ${sc.p3} / ${sc.p3Max}`,
+        ``,
+        `*Capaian:*`,
+        `• Poin: ${formatNum(rep.pointsCurr)} / ${formatNum(rep.pointsTarget)} (${sc.targetPct.toFixed(1)}%) | MoM: ${momLine}`,
+        `• Conduct: ${formatNum(rep.conductCurr)} / ${formatNum(rep.conductTarget)} jam (${sc.condPct.toFixed(1)}%)`,
+        `• Checklist: ${sc.countBaik} Baik | ${sc.countWarn} Tdk Lkp | ${sc.countKurang} Kurang`,
+        ``,
+        `*Tindak Lanjut / Assignment:*`,
+        tasksText,
+        rep.notes?.coaching ? `\n*Catatan Coaching:*\n${rep.notes.coaching}` : '',
+        ``,
+        `Terima kasih, semangat terus! — ${rep.evaluator || getDefaultEvaluator()} (FM)`
+      ].filter(line => line !== null && line !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
 
       document.getElementById('wa-phone').value = pt.phone || '';
       document.getElementById('wa-message').value = msg;
@@ -4461,29 +5374,167 @@
     }
 
     function copyWAMessage() {
-      const ta = document.getElementById('wa-message');
-      if (!ta) return;
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
+      const textarea = document.getElementById('wa-message');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
       try {
-        const ok = document.execCommand('copy');
-        showToast(ok ? 'Teks WhatsApp berhasil disalin!' : 'Gagal menyalin teks, silakan salin manual.', ok ? 'success' : 'error');
+        document.execCommand('copy');
+        showToast('Ringkasan pesan berhasil disalin!', 'success');
       } catch (err) {
-        showToast('Silakan salin teks secara manual.', 'info');
+        showToast('Gagal menyalin pesan, silakan blok & salin manual.', 'error');
       }
+      window.getSelection()?.removeAllRanges?.();
     }
 
     function sendWAOpen() {
-      const rawPhone = (document.getElementById('wa-phone').value || '').replace(/[^0-9]/g, '');
-      const text = encodeURIComponent(document.getElementById('wa-message').value || '');
-      const url = rawPhone ? `https://wa.me/${rawPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+      let phone = (document.getElementById('wa-phone').value || '').replace(/[^0-9]/g, '');
+      if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+      const msg = encodeURIComponent(document.getElementById('wa-message').value || '');
+      const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // ================= EXPORT / IMPORT JSON & CSV =================
+    function dismissSimBanner() {
+      state.simBannerDismissed = true;
+      document.getElementById('sim-banner')?.classList.add('hidden');
+      scheduleSaveConfig(false);
+    }
+
+    function confirmReset(mode) {
+      pendingResetMode = mode;
+      const titleEl = document.getElementById('reset-modal-title');
+      const descEl = document.getElementById('reset-modal-desc');
+      const btnEl = document.getElementById('reset-modal-confirm');
+
+      if (mode === 'single_pt') {
+        const pt = state.roster.find(r => r.id === activePTId);
+        titleEl.textContent = 'Kosongkan Form Rapor Ini?';
+        descEl.textContent = `Seluruh input rapor "${pt ? pt.name : 'PT aktif'}" pada periode ${getMonthLabel(state.period)} akan direset kosong.`;
+        btnEl.textContent = 'Ya, Kosongkan';
+      } else if (mode === 'demo') {
+        titleEl.textContent = 'Muat Data Simulasi?';
+        descEl.textContent = 'Data saat ini akan diganti dengan contoh simulasi periode Desember 2026 agar grafik & ranking langsung terisi.';
+        btnEl.textContent = 'Ya, Muat Simulasi';
+      } else {
+        titleEl.textContent = 'Bersihkan Semua Data Rapor?';
+        descEl.textContent = 'Seluruh nilai rapor & simulasi akan dikosongkan. Daftar nama staf PT tetap dipertahankan agar siap diisi data aktual.';
+        btnEl.textContent = 'Ya, Mulai Bersih';
+      }
+      btnEl.onclick = executePendingReset;
+      document.getElementById('reset-modal').classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+      pendingResetMode = null;
+    }
+
+    function executePendingReset() {
+      const mode = pendingResetMode;
+      closeResetModal();
+      if (!mode) return;
+
+      if (mode === 'single_pt') {
+        const pt = state.roster.find(r => r.id === activePTId);
+        if (!pt) return;
+        state.reports[state.period][activePTId] = buildEmptyReport(pt, state.period, '');
+        scheduleSaveReport(activePTId, state.period, true);
+        renderFormPT();
+        requestAnimationFrame(() => resizeAllSignatures());
+        updateOverdueBadges();
+        showToast(`Form rapor ${pt.name} dikosongkan.`, 'info');
+        return;
+      }
+
+      if (mode === 'demo') {
+        state = buildDemoState();
+      } else {
+        state = buildBlankState();
+      }
+      activePTId = (getActiveRoster()[0] || state.roster[0]).id;
+      persistToLocalStorage();
+      refreshClubBrandingUI();
+      document.getElementById('global-period').value = state.period;
+      document.getElementById('sim-banner').classList.toggle('hidden', !(state.isDemo && !state.simBannerDismissed));
+
+      if (window.__ftlCloud?.isReady()) {
+        window.__ftlCloud.replaceAll(getConfigPayload(), state.reports).catch(err => console.warn('replaceAll error:', err));
+      }
+      if (isGSheetsAutoSync()) pushAllToGSheets();
+
+      switchTab(mode === 'demo' ? 'dashboard' : activeTab);
+      updateOverdueBadges();
+      showToast(mode === 'demo' ? 'Data simulasi berhasil dimuat.' : 'Seluruh data rapor telah dibersihkan.', 'success');
+    }
+
+    // ================= EXPORT & IMPORT =================
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportCSV() {
+      const rows = getActiveRoster().map(pt => {
+        const rep = ensureReport(pt.id);
+        const sc = calcReportScore(rep);
+        return { pt, rep, sc };
+      }).sort((a, b) => b.sc.total - a.sc.total);
+
+      const header = [
+        'Ranking', 'Periode', 'No_Dokumen', 'Nama_PT',
+        'Poin_Bulan_Lalu', 'Poin_Aktual', 'Target_Poin', 'Delta_MoM',
+        'Conduct_Aktual', 'Target_Conduct',
+        'Skor_KPI', 'Skor_Admin', 'Skor_Tugas', 'Skor_Total',
+        'Grade', 'Predikat', 'Baik', 'Tidak_Lengkap', 'Kurang',
+        'Tugas_Terbuka', 'Tugas_Overdue'
+      ];
+
+      const lines = [header.join(',')];
+      rows.forEach((r, idx) => {
+        lines.push([
+          idx + 1,
+          state.period,
+          r.rep.docNo,
+          r.pt.name,
+          r.rep.pointsPrev,
+          r.rep.pointsCurr,
+          r.rep.pointsTarget,
+          r.sc.momDelta,
+          r.rep.conductCurr,
+          r.rep.conductTarget,
+          r.sc.p1,
+          r.sc.p2,
+          r.sc.p3,
+          r.sc.total.toFixed(1),
+          r.sc.meta.grade,
+          r.sc.meta.label,
+          r.sc.countBaik,
+          r.sc.countWarn,
+          r.sc.countKurang,
+          r.sc.taskOpen,
+          r.sc.taskOverdue
+        ].map(csvEscape).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ranking-rapor-pt-${state.period}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV ranking berhasil diunduh.', 'success');
+    }
+
     function exportJSON() {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -4492,289 +5543,787 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('File backup JSON berhasil diunduh.', 'success');
+      showToast('Backup JSON berhasil diunduh.', 'success');
     }
 
     function importJSON(event) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = async (e) => {
+      reader.onload = (e) => {
         try {
           const parsed = JSON.parse(String(e.target.result || ''));
-          if (!parsed || !Array.isArray(parsed.roster) || !parsed.reports) {
-            throw new Error('Format file tidak valid.');
+          if (!parsed || !Array.isArray(parsed.roster) || typeof parsed.reports !== 'object') {
+            throw new Error('Format file backup tidak sesuai.');
           }
+          state = parsed;
           normalizeConfigIntoState(parsed);
-          state.reports = parsed.reports || {};
-          if (!state.roster.length) state.roster = DEFAULT_ROSTER.map(p => ({ ...p, active: true }));
-          const activeList = getActiveRoster();
-          activePTId = (activeList[0] || state.roster[0]).id;
           persistToLocalStorage();
           refreshClubBrandingUI();
           document.getElementById('global-period').value = state.period;
           document.getElementById('sim-banner').classList.toggle('hidden', !(state.isDemo && !state.simBannerDismissed));
-          switchTab(activeTab);
           if (window.__ftlCloud?.isReady()) {
-            updateSyncStatus('saving');
-            await window.__ftlCloud.replaceAll(getConfigPayload(), state.reports);
-            updateSyncStatus('saved');
+            window.__ftlCloud.replaceAll(getConfigPayload(), state.reports).catch(err => console.warn('replaceAll error:', err));
           }
-          const extraMsg = isGSheetsConfigured() ? ' Klik "Kirim Semua Data ke Sheet" untuk menyinkronkannya ke Google Sheets.' : '';
-          showToast('Backup JSON berhasil dipulihkan!' + extraMsg, 'success');
+          switchTab(activeTab);
+          updateOverdueBadges();
+          showToast('Backup JSON berhasil dipulihkan!', 'success');
         } catch (err) {
-          showToast('File JSON tidak valid atau rusak.', 'error');
+          showToast(`Gagal import JSON: ${err.message}`, 'error');
         }
       };
       reader.readAsText(file);
       event.target.value = '';
     }
 
-    function exportCSV() {
-      const headers = ['Rank', 'Nama PT', 'Poin Lalu', 'Poin Aktual', 'Target Poin', 'Delta MoM %', 'Conduct Aktual', 'Target Conduct', 'Pilar Performa', 'Pilar Admin', 'Pilar Assignment', 'Skor Total', 'Grade'];
-      const rows = getActiveRoster().map(pt => {
-        const rep = ensureReport(pt.id);
-        const sc = calcReportScore(rep);
-        return { pt, rep, sc };
-      }).sort((a, b) => b.sc.total - a.sc.total);
-
-      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [headers.map(csvEscape).join(',')];
-      rows.forEach((r, idx) => {
-        lines.push([
-          idx + 1,
-          r.pt.name,
-          r.rep.pointsPrev,
-          r.rep.pointsCurr,
-          r.rep.pointsTarget,
-          r.sc.hasPrev ? r.sc.momPct.toFixed(1) : '',
-          r.rep.conductCurr,
-          r.rep.conductTarget,
-          r.sc.p1,
-          r.sc.p2,
-          r.sc.p3,
-          r.sc.total.toFixed(1),
-          r.sc.meta.grade
-        ].map(csvEscape).join(','));
-      });
-
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ranking-rapor-pt-ftl-${state.period}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Ranking CSV berhasil diunduh.', 'success');
+    // ================= A4 PRINT TEMPLATE (TECHNICAL BLUEPRINT — OPSI B) =================
+    function getPrintOpts() {
+      const opts = state?.printOpts || {};
+      return {
+        showTop3AndWeekly: opts.showTop3AndWeekly !== false,
+        hideEmptyNotes: opts.hideEmptyNotes !== false,
+        shortMbpLink: opts.shortMbpLink !== false
+      };
     }
 
-    // ================= A4 PRINT TEMPLATE =================
+    function syncPrintOptsUI() {
+      const opts = getPrintOpts();
+      const elRecom = document.getElementById('opt-pdf-recom');
+      const elEmpty = document.getElementById('opt-pdf-hide-empty');
+      const elShort = document.getElementById('opt-pdf-short-link');
+      if (elRecom) elRecom.checked = opts.showTop3AndWeekly;
+      if (elEmpty) elEmpty.checked = opts.hideEmptyNotes;
+      if (elShort) elShort.checked = opts.shortMbpLink;
+    }
+
+    function updatePrintOpt(key, val) {
+      if (!state.printOpts) state.printOpts = { ...DEFAULT_PRINT_OPTS };
+      state.printOpts[key] = Boolean(val);
+      scheduleSaveConfig(true);
+      showToast('Pengaturan cetak PDF diperbarui.', 'info');
+    }
+
+    function formatIdDateShort(dateStr) {
+      if (!dateStr) return '—';
+      const monthsShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const parts = String(dateStr).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return String(dateStr);
+      return `${String(parts[2]).padStart(2, '0')} ${monthsShort[(parts[1] || 1) - 1] || ''} ${parts[0]}`;
+    }
+
+    function formatIdDateTimeShort(dtStr) {
+      if (!dtStr) return '—';
+      const [datePart, timePart] = String(dtStr).split('T');
+      const formattedDate = formatIdDateShort(datePart);
+      if (!timePart) return formattedDate;
+      return `${formattedDate} • ${timePart.slice(0, 5)} WIB`;
+    }
+
+    function renderBpEvidenceValue(val, labelText, ptName, useShort, isLiveField = false) {
+      const clean = String(val || '').trim();
+      if (!clean) {
+        return isLiveField
+          ? '<span style="color:#991b1b;">Belum ada</span>'
+          : '<span style="color:#94a3b8;">&mdash;</span>';
+      }
+      if (/^https?:\/\//i.test(clean)) {
+        const safeHref = escapeHtml(clean);
+        if (useShort) {
+          try {
+            const u = new URL(clean);
+            if (u.hostname.includes('docs.google.com') && u.pathname.includes('/spreadsheets/')) {
+              const gidMatch = clean.match(/[?&#]gid=([0-9]+)/);
+              const gidHint = gidMatch ? `gid=${gidMatch[1]}` : 'spreadsheets';
+              const displayTarget = labelText === 'MBP' ? `Sheet MBP ${ptName}` : labelText;
+              return `<a class="bp-ev-link" href="${safeHref}" target="_blank" rel="noopener noreferrer">Buka ${escapeHtml(displayTarget)} &nearr;</a><div class="bp-mono" style="font-size:6.4px;color:#64748b;margin-top:2px;">docs.google.com/.../${escapeHtml(gidHint)}</div>`;
+            }
+            const pathHint = u.pathname.length > 26 ? u.pathname.slice(0, 26) + '...' : u.pathname;
+            return `<a class="bp-ev-link" href="${safeHref}" target="_blank" rel="noopener noreferrer">Buka Tautan ${escapeHtml(labelText)} &nearr;</a><div class="bp-mono" style="font-size:6.4px;color:#64748b;margin-top:2px;">${escapeHtml(u.hostname + pathHint)}</div>`;
+          } catch (err) {
+            return `<a class="bp-ev-link bp-mono" style="font-size:6.8px;word-break:break-all;" href="${safeHref}" target="_blank" rel="noopener noreferrer">${safeHref}</a>`;
+          }
+        }
+        return `<a class="bp-ev-link bp-mono" style="font-size:6.8px;word-break:break-all;" href="${safeHref}" target="_blank" rel="noopener noreferrer">${safeHref}</a>`;
+      }
+      return escapeHtml(clean);
+    }
+
+    function getBpTopPriorities(rep, items) {
+      const candidates = [];
+      items.forEach((it, idx) => {
+        const entry = rep.monitoring?.[it.id] || {};
+        if (it.allowExclude && entry.excluded) return;
+        const wt = Number(it.weight || 0);
+        if (wt <= 0) return;
+        if (entry.rating !== 'kurang' && entry.rating !== 'tidak_lengkap') return;
+        const earned = entry.rating === 'tidak_lengkap' ? wt * 0.5 : 0;
+        const gap = Math.round((wt - earned) * 10) / 10;
+        if (gap <= 0) return;
+        candidates.push({
+          code: `M-${String(idx + 1).padStart(2, '0')}`,
+          label: it.label,
+          weight: wt,
+          gap,
+          rating: entry.rating,
+          note: (entry.note || '').trim()
+        });
+      });
+
+      candidates.sort((a, b) => {
+        if (b.gap !== a.gap) return b.gap - a.gap;
+        if (a.rating !== b.rating) return a.rating === 'kurang' ? -1 : 1;
+        return b.weight - a.weight;
+      });
+      return candidates;
+    }
+
+    function buildBpScoreGaugeSvg(score, grades, activeBarColor) {
+      const gC = Math.max(10, Math.min(90, Number(grades?.C ?? 65)));
+      const gB = Math.max(gC + 1, Math.min(95, Number(grades?.B ?? 80)));
+      const gA = Math.max(gB + 1, Math.min(99, Number(grades?.A ?? 90)));
+
+      const xC = +(gC * 3.6).toFixed(1);
+      const xB = +(gB * 3.6).toFixed(1);
+      const xA = +(gA * 3.6).toFixed(1);
+      const xScore = +Math.max(0, Math.min(360, score * 3.6)).toFixed(1);
+
+      return `
+        <svg viewBox="0 0 360 32" width="100%" height="28" aria-label="Grafik skala skor ${score.toFixed(1)} dari 100">
+          <rect x="0" y="7" width="${xC}" height="10" fill="#fee2e2" stroke="#cbd5e1" stroke-width="0.7" />
+          <rect x="${xC}" y="7" width="${+(xB - xC).toFixed(1)}" height="10" fill="#fef3c7" stroke="#cbd5e1" stroke-width="0.7" />
+          <rect x="${xB}" y="7" width="${+(xA - xB).toFixed(1)}" height="10" fill="#dbeafe" stroke="#cbd5e1" stroke-width="0.7" />
+          <rect x="${xA}" y="7" width="${+(360 - xA).toFixed(1)}" height="10" fill="#d1fae5" stroke="#cbd5e1" stroke-width="0.7" />
+          <rect x="0" y="7" width="${xScore}" height="10" fill="${activeBarColor}" />
+          <line x1="0" y1="5" x2="0" y2="19" stroke="#0f2d59" stroke-width="1" />
+          <line x1="90" y1="5" x2="90" y2="18" stroke="#64748b" stroke-width="0.7" />
+          <line x1="180" y1="5" x2="180" y2="18" stroke="#64748b" stroke-width="0.7" />
+          <line x1="${xC}" y1="4" x2="${xC}" y2="19" stroke="#d97706" stroke-width="1" stroke-dasharray="2 1" />
+          <line x1="${xB}" y1="2" x2="${xB}" y2="21" stroke="#0f2d59" stroke-width="2" />
+          <line x1="${xA}" y1="4" x2="${xA}" y2="19" stroke="#059669" stroke-width="1" stroke-dasharray="2 1" />
+          <line x1="360" y1="5" x2="360" y2="19" stroke="#0f2d59" stroke-width="1" />
+          <text x="1" y="29" font-size="7.5" fill="#475569" font-family="JetBrains Mono, monospace" font-weight="600">0</text>
+          <text x="90" y="29" text-anchor="middle" font-size="7.5" fill="#475569" font-family="JetBrains Mono, monospace">25</text>
+          <text x="180" y="29" text-anchor="middle" font-size="7.5" fill="#475569" font-family="JetBrains Mono, monospace">50</text>
+          <text x="${xC}" y="29" text-anchor="middle" font-size="7.2" fill="#92400e" font-family="JetBrains Mono, monospace" font-weight="700">${gC}</text>
+          <text x="${xB}" y="29" text-anchor="middle" font-size="7.8" fill="#0f2d59" font-family="JetBrains Mono, monospace" font-weight="800">${gB}*</text>
+          <text x="${xA}" y="29" text-anchor="middle" font-size="7.2" fill="#065f46" font-family="JetBrains Mono, monospace" font-weight="700">${gA}</text>
+          <text x="359" y="29" text-anchor="end" font-size="7.5" fill="#475569" font-family="JetBrains Mono, monospace" font-weight="600">100</text>
+        </svg>
+      `;
+    }
+
     function printReport(ptId) {
       const pt = state.roster.find(r => r.id === ptId);
       if (!pt) return;
       const rep = ensureReport(pt.id);
       const sc = calcReportScore(rep);
+      const opts = getPrintOpts();
       const items = state.weights.monitoringItems || DEFAULT_MONITORING_ITEMS;
+      const clubName = getClubName();
+      const clubUpper = clubName.toUpperCase();
+      const periodLabel = getMonthLabel(state.period);
+      const periodUpper = periodLabel.toUpperCase();
+      const evaluatorName = rep.evaluator || getDefaultEvaluator();
+      const passTh = Number(state.grades.B ?? 80);
+      const gapScore = +(sc.total - passTh).toFixed(1);
+      const printedAt = formatIdTimestamp(new Date());
+      const visitText = formatIdDateTimeShort(rep.visitDateTime);
 
+      const gradePalette = {
+        A: { bd: '#059669', bg: '#ecfdf5', tx: '#065f46', icon: '&#9632;' },
+        B: { bd: '#1d63dc', bg: '#eff6ff', tx: '#1e40af', icon: '&#9632;' },
+        C: { bd: '#d97706', bg: '#fffbeb', tx: '#92400e', icon: '&#9680;' },
+        D: { bd: '#dc2626', bg: '#fef2f2', tx: '#991b1b', icon: '&#9632;' }
+      }[sc.meta.grade] || { bd: '#dc2626', bg: '#fef2f2', tx: '#991b1b', icon: '&#9632;' };
+
+      const p1Pct = sc.p1Max > 0 ? Math.min(100, (sc.p1 / sc.p1Max) * 100) : 0;
+      const p2Pct = sc.p2Max > 0 ? Math.min(100, (sc.p2 / sc.p2Max) * 100) : 0;
+      const p3Pct = sc.p3Max > 0 ? Math.min(100, (sc.p3 / sc.p3Max) * 100) : 0;
+      const barColorForPct = (pct) => pct >= 80 ? '#059669' : pct >= 55 ? '#d97706' : '#dc2626';
+
+      // KPI & MoM calculations
+      const ptsTargetPct = Math.min(100, sc.targetPct);
+      const ptsColor = sc.targetPct >= 85 ? '#059669' : sc.targetPct >= 55 ? '#d97706' : '#dc2626';
+      const condTargetPct = Math.min(100, sc.condPct);
+      const condColor = sc.condPct >= 85 ? '#059669' : sc.condPct >= 55 ? '#d97706' : '#dc2626';
+      const condRem = Math.max(0, (Number(rep.conductTarget) || 0) - (Number(rep.conductCurr) || 0));
+
+      const momTextHtml = !sc.hasPrev
+        ? '<span class="bp-mono" style="color:#64748b;">MoM: blm ada data</span>'
+        : `<span class="bp-mono" style="color:${sc.momDelta >= 0 ? '#065f46' : '#dc2626'};">MoM: ${sc.momDelta >= 0 ? '+' : ''}${formatNum(sc.momDelta)} (${sc.momPct >= 0 ? '+' : ''}${sc.momPct.toFixed(1)}%) ${sc.momDelta >= 0 ? '&#9650;' : '&#9660;'}</span>`;
+
+      // Photo frame (single watermark inside photo, no duplicate timestamp below!)
+      const photoHtml = rep.photo
+        ? `<div class="bp-photo-frame"><img src="${escapeHtml(rep.photo)}" alt="Foto sesi 1-on-1" /></div>
+           <div style="font-size:6.8px;color:#64748b;line-height:1.25;">
+             <strong style="color:#0f2d59;">Timestamp tunggal terverifikasi</strong> langsung di dalam watermark foto sesi 1-on-1.
+           </div>`
+        : `<div class="bp-photo-frame" style="background:#f8fafc;">
+             <div class="bp-photo-empty">
+               <span class="bp-mono" style="font-weight:700;color:#475569;">[ NO PHOTO ]</span>
+               <span>Belum ada dokumentasi foto sesi 1-on-1 untuk periode ini.</span>
+             </div>
+           </div>
+           <div style="font-size:6.8px;color:#94a3b8;line-height:1.25;">Ambil foto langsung dari kamera di Form Rapor PT untuk membubuhkan timestamp otomatis.</div>`;
+
+      // Top 3 Prioritas Perbaikan Otomatis
+      let top3Html = '';
+      if (opts.showTop3AndWeekly) {
+        const prioItems = getBpTopPriorities(rep, items);
+        if (prioItems.length === 0) {
+          top3Html = `
+            <section class="bp-section bp-grid-bg">
+              <div class="bp-sec-head" style="border-bottom-color:#059669;">
+                <div class="bp-sec-title" style="color:#065f46;"><span class="bp-sec-code bp-mono" style="background:#065f46;">&#10003;</span> Status Audit Monitoring</div>
+                <div class="bp-sec-meta bp-mono" style="color:#065f46;background:#ecfdf5;border-color:#a7f3d0;">TANPA TEMUAN KURANG / TDK LKP</div>
+              </div>
+              <div style="font-size:7.6px;color:#065f46;font-weight:600;background:#ffffff;border:1px solid #a7f3d0;border-left:3px solid #059669;padding:5px 8px;">
+                Seluruh parameter monitoring yang sudah dinilai berada pada status <strong>Baik</strong>. Pertahankan konsistensi pencatatan pada periode berikutnya.
+              </div>
+            </section>
+          `;
+        } else {
+          const cards = [];
+          const topCount = Math.min(3, prioItems.length);
+          for (let i = 0; i < topCount; i++) {
+            const p = prioItems[i];
+            let codeLabel = p.code;
+            let titleText = p.label;
+            let subText = p.note ? `Catatan: ${p.note}` : `Status <strong>${p.rating === 'kurang' ? 'Kurang' : 'Tidak Lengkap'}</strong> &bull; bobot item ${p.weight}.`;
+            if (i === 2 && prioItems.length > 3) {
+              const tied = prioItems.slice(3).filter(x => x.gap === p.gap);
+              if (tied.length > 0) {
+                const moreCodes = tied.map(x => x.code).slice(0, 2);
+                codeLabel = `${p.code} / ${moreCodes.join(' / ')}${tied.length > 2 ? ` +${tied.length - 2}` : ''}`;
+                subText = `Terdapat ${tied.length + 1} parameter dengan selisih -${p.gap.toFixed(1)} poin &bull; fokus kelengkapan data bulan ini.`;
+              }
+            }
+            const isWarn = p.rating === 'tidak_lengkap';
+            cards.push(`
+              <div class="bp-prio-card ${isWarn ? 'warn' : ''}">
+                <div class="bp-prio-top bp-mono"><span>#${i + 1} &bull; ${escapeHtml(codeLabel)}</span><span class="bp-prio-gap">-${p.gap.toFixed(1)} POIN</span></div>
+                <div class="bp-prio-title">${escapeHtml(titleText)}</div>
+                <div class="bp-prio-sub">${subText.includes('<strong>') ? subText : escapeHtml(subText)}</div>
+              </div>
+            `);
+          }
+          const gridCols = cards.length === 1 ? '1fr' : cards.length === 2 ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
+          top3Html = `
+            <section class="bp-section bp-grid-bg">
+              <div class="bp-sec-head" style="border-bottom-color:#dc2626;">
+                <div class="bp-sec-title" style="color:#991b1b;"><span class="bp-sec-code bp-mono" style="background:#991b1b;">&#9733;</span> Top ${cards.length} Prioritas Perbaikan Otomatis</div>
+                <div class="bp-sec-meta bp-mono" style="color:#991b1b;background:#fef2f2;border-color:#fecaca;">DIPILIH DARI SELISIH POIN TERBESAR</div>
+              </div>
+              <div class="bp-priority-grid" style="grid-template-columns:${gridCols};">
+                ${cards.join('')}
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      // §02 Checklist Rows
       const checklistRows = items.map((it, idx) => {
         const entry = rep.monitoring?.[it.id] || {};
-        let dotColor = '#94a3b8';
-        let label = 'Belum Diisi';
-        if (it.allowExclude && entry.excluded) {
-          dotColor = '#64748b';
-          label = 'Dikecualikan (Kendala Sistem)';
+        const code = `M-${String(idx + 1).padStart(2, '0')}`;
+        const wt = Number(it.weight || 0);
+        const isEx = Boolean(it.allowExclude && entry.excluded);
+        const isAlt = idx % 2 === 1;
+        let rowBg = isEx ? 'style="background:#f8fafc;"' : '';
+        let pillHtml = '<span class="bp-st-pill pend bp-mono">&#9675; Kosong</span>';
+        let scoreHtml = `<span style="color:#94a3b8;">0.0 / ${wt.toFixed(1)}</span>`;
+        let noteHtml = entry.note ? `<div class="bp-note-inline"><strong>Catatan:</strong> ${escapeHtml(entry.note)}</div>` : '';
+
+        if (isEx) {
+          pillHtml = '<span class="bp-st-pill exc bp-mono">&#8856; Excluded</span>';
+          scoreHtml = '<span style="color:#64748b;">&mdash;</span>';
+          noteHtml = `<div class="bp-note-inline"><em>Kendala sistem/error &mdash; tidak dihitung ke pembagi bobot agar penilaian tetap adil.</em>${entry.note ? ` (${escapeHtml(entry.note)})` : ''}</div>`;
         } else if (entry.rating === 'baik') {
-          dotColor = '#059669';
-          label = 'Ya, Terdata Baik';
+          pillHtml = '<span class="bp-st-pill ok bp-mono">&#9632; Baik</span>';
+          scoreHtml = `<span style="color:#065f46;font-weight:700;">${wt.toFixed(1)} / ${wt.toFixed(1)}</span>`;
         } else if (entry.rating === 'tidak_lengkap') {
-          dotColor = '#d97706';
-          label = 'Ya, Tapi Tidak Lengkap';
+          pillHtml = '<span class="bp-st-pill warn bp-mono">&#9680; Tdk Lkp</span>';
+          scoreHtml = `<span style="color:#92400e;font-weight:700;">${(wt * 0.5).toFixed(1)} / ${wt.toFixed(1)}</span>`;
         } else if (entry.rating === 'kurang') {
-          dotColor = '#dc2626';
-          label = 'Kurang / Tidak Ada';
+          pillHtml = '<span class="bp-st-pill bad bp-mono">&#9633; Kurang</span>';
+          scoreHtml = `<span style="color:#991b1b;font-weight:800;">0.0 / ${wt.toFixed(1)}</span>`;
+          noteHtml = entry.note ? `<div class="bp-note-inline" style="color:#991b1b;"><strong>Catatan:</strong> ${escapeHtml(entry.note)}</div>` : '';
         }
+
         return `
-          <tr>
-            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:center;width:24px;">${idx + 1}</td>
-            <td style="border:1px solid #cbd5e1;padding:4px 7px;">
-              ${escapeHtml(it.label)}
-              ${entry.note ? `<div style="font-size:8.5px;color:#475569;margin-top:2px;">Catatan: ${escapeHtml(entry.note)}</div>` : ''}
+          <tr class="${isAlt ? 'alt' : ''}" ${rowBg}>
+            <td class="bp-mono bp-code-tag" style="${isEx ? 'color:#64748b;' : entry.rating === 'kurang' ? 'color:#991b1b;' : ''}">${code}</td>
+            <td style="${isEx ? 'color:#475569;' : ''}">
+              ${entry.rating === 'kurang' ? `<strong>${escapeHtml(it.label)}</strong>` : escapeHtml(it.label)}
+              ${noteHtml}
             </td>
-            <td style="border:1px solid #cbd5e1;padding:4px 7px;width:160px;font-weight:700;">
-              <span style="display:inline-block;width:7px;height:7px;border-radius:99px;background:${dotColor};margin-right:5px;vertical-align:middle;"></span>${label}
-            </td>
+            <td style="text-align:center;">${pillHtml}</td>
+            <td class="bp-mono" style="text-align:right;white-space:nowrap;">${scoreHtml}</td>
           </tr>
         `;
       }).join('');
 
-      const assignRows = (rep.assignments || []).length
-        ? rep.assignments.map((t, idx) => `
-          <tr>
-            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:center;width:24px;">${idx + 1}</td>
-            <td style="border:1px solid #cbd5e1;padding:5px 7px;">${escapeHtml(t.title || '-')}</td>
-            <td style="border:1px solid #cbd5e1;padding:5px 7px;width:85px;text-align:center;">${escapeHtml(t.deadline || '-')}</td>
-            <td style="border:1px solid #cbd5e1;padding:5px 7px;width:95px;text-align:center;font-weight:700;">${escapeHtml(t.status || '-')}</td>
-            <td style="border:1px solid #cbd5e1;padding:5px 7px;width:130px;">${escapeHtml(t.note || '-')}</td>
-          </tr>
-        `).join('')
-        : `<tr><td colspan="5" style="border:1px solid #cbd5e1;padding:8px;text-align:center;color:#64748b;">Tidak ada penugasan tambahan pada periode ini.</td></tr>`;
+      // §03 Coaching Notes rows (auto-hide empty rows option)
+      const noteFields = [
+        { label: 'Kendala PT /<br />Teknis', text: (rep.notes?.constraints || '').trim(), highlight: false, shortName: 'Kendala PT' },
+        { label: 'Hasil Diskusi<br />Coaching', text: (rep.notes?.coaching || '').trim(), highlight: false, shortName: 'Hasil Diskusi Coaching' },
+        { label: 'Feedback<br />Member', text: (rep.notes?.memberFeedback || '').trim(), highlight: false, shortName: 'Feedback Member' },
+        { label: 'Catatan<br />Evaluasi FM', text: (rep.notes?.other || '').trim(), highlight: true, shortName: 'Catatan Evaluasi FM' }
+      ];
+      const hiddenEmptyLabels = [];
+      const noteRowsHtml = noteFields.map(f => {
+        if (!f.text && opts.hideEmptyNotes) {
+          hiddenEmptyLabels.push(f.shortName);
+          return '';
+        }
+        return `
+          <div class="bp-note-row">
+            <div class="bp-note-row-lbl bp-mono">${f.label}</div>
+            <div class="bp-note-row-val ${f.text ? (f.highlight ? 'highlight' : '') : 'empty-pen'}">${f.text ? escapeHtml(f.text) : '&mdash; ruang catatan tulis tangan &mdash;'}</div>
+          </div>
+        `;
+      }).join('');
 
-      const printedAt = formatIdTimestamp(new Date());
-      const momPrint = sc.hasPrev
-        ? `${sc.momDelta >= 0 ? '+' : ''}${formatNum(sc.momDelta)} poin (${sc.momPct >= 0 ? '+' : ''}${sc.momPct.toFixed(1)}%)`
-        : 'Data bulan lalu belum tersedia';
+      const notesContainerHtml = noteRowsHtml
+        ? `<div style="margin-top:4px;">${noteRowsHtml}</div>${hiddenEmptyLabels.length ? `<div class="bp-mono" style="font-size:6.5px;color:#64748b;margin-top:4px;">* Baris kosong (${escapeHtml(hiddenEmptyLabels.join(' & '))}) disembunyikan otomatis agar tata letak ringkas.</div>` : ''}`
+        : `<div class="bp-mono" style="margin-top:4px;font-size:7px;color:#64748b;padding:5px 8px;border:1px dashed #cbd5e1;background:#fafcff;">Tidak ada catatan coaching tertulis pada periode ini.</div>`;
+
+      // §04 Work Order / Assignments rows
+      const tasks = Array.isArray(rep.assignments) ? rep.assignments : [];
+      const wkHeadersHtml = opts.showTop3AndWeekly
+        ? `<th class="bp-chk-col bp-mono">M1</th>
+           <th class="bp-chk-col bp-mono">M2</th>
+           <th class="bp-chk-col bp-mono">M3</th>
+           <th class="bp-chk-col bp-mono">M4</th>`
+        : '';
+
+      const assignRowsHtml = tasks.length
+        ? tasks.map((t, idx) => {
+            const diff = daysDiffFromToday(t.deadline);
+            const isOver = t.status !== 'Selesai' && ((diff !== null && diff < 0) || t.status === 'Overdue / Missed');
+            let stPill = '<span class="bp-st-pill open bp-mono">Belum</span>';
+            if (t.status === 'Selesai') stPill = '<span class="bp-st-pill ok bp-mono">Selesai</span>';
+            else if (isOver) stPill = '<span class="bp-st-pill bad bp-mono">Overdue</span>';
+            else if (t.status === 'Proses') stPill = '<span class="bp-st-pill proc bp-mono">Proses</span>';
+
+            const noteClean = String(t.note || '').trim();
+            let punishCellHtml = '';
+            if (t.status === 'Selesai') {
+              punishCellHtml = noteClean
+                ? `<div style="font-size:7.1px;color:#065f46;line-height:1.28;">${escapeHtml(noteClean)}</div>`
+                : `<div style="font-size:6.8px;color:#64748b;font-style:italic;">Selesai</div>`;
+            } else if (noteClean) {
+              punishCellHtml = `
+                <div class="bp-punish-cell">
+                  <span class="bp-punish-badge bp-mono">&#9888; PUNISHMENT</span>
+                  <div class="bp-punish-text">${escapeHtml(noteClean)}</div>
+                </div>
+              `;
+            } else {
+              punishCellHtml = `<div class="bp-punish-blank">&mdash; tulis punishment &mdash;</div>`;
+            }
+
+            const wkCells = opts.showTop3AndWeekly
+              ? `<td class="bp-chk-col"><span class="bp-wk-box"></span></td>
+                 <td class="bp-chk-col"><span class="bp-wk-box"></span></td>
+                 <td class="bp-chk-col"><span class="bp-wk-box"></span></td>
+                 <td class="bp-chk-col"><span class="bp-wk-box"></span></td>`
+              : '';
+
+            return `
+              <tr class="${idx % 2 === 1 ? 'alt' : ''}">
+                <td class="bp-mono bp-code-tag" style="text-align:center;">T-${idx + 1}</td>
+                <td>${escapeHtml(t.title || '-')}</td>
+                <td>${punishCellHtml}</td>
+                <td class="bp-mono" style="text-align:center;font-weight:700;white-space:nowrap;">${escapeHtml(formatIdDateShort(t.deadline))}</td>
+                <td style="text-align:center;">${stPill}</td>
+                ${wkCells}
+                <td class="bp-chk-col"><span class="bp-wk-box">${t.status === 'Selesai' ? '&#10003;' : ''}</span></td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="${opts.showTop3AndWeekly ? 10 : 6}" style="text-align:center;padding:12px;color:#64748b;font-style:italic;">Tidak ada penugasan tambahan pada periode ini.</td></tr>`;
+
+      const punishPolicyHtml = tasks.length
+        ? `<div class="bp-punish-policy-box">
+             <strong class="bp-mono" style="letter-spacing:0.03em;">&#9888; KETENTUAN KONSEKUENSI / PUNISHMENT:</strong>
+             Apabila tugas di atas <strong>tidak selesai melewati Due Date</strong> tanpa kendala valid yang dikonfirmasi FM, maka PT dikenakan <strong>punishment</strong> sesuai yang tercantum pada kolom <em>Keterangan / Konsekuensi</em>.
+           </div>`
+        : '';
+
+      const wkLegendHtml = opts.showTop3AndWeekly
+        ? `<div class="bp-mono" style="margin-top:5px;padding:4px 7px;border:1px dashed #94a3b8;background:#f8fafc;font-size:6.8px;color:#475569;">
+             KONTROL MINGGUAN: Kotak <strong>M1&ndash;M4</strong> dicentang saat review mingguan bersama FM &nbsp;|&nbsp; Kotak <strong>OK</strong> dicentang ketika bukti selesai diverifikasi.
+           </div>`
+        : '';
 
       const printArea = document.getElementById('print-area');
       printArea.innerHTML = `
-        <div style="font-family:Inter,Arial,sans-serif;color:#0f172a;line-height:1.35;">
-          <!-- PAGE 1 -->
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f2d59;padding-bottom:8px;margin-bottom:10px;">
-            <div>
-              <div style="font-size:15px;font-weight:800;color:#0f2d59;letter-spacing:0.3px;">FTL GYM — RAPOR BULANAN PERSONAL TRAINER</div>
-              <div style="font-size:10px;color:#475569;">Club: ${escapeHtml(getClubName())} &bull; Periode: <strong>${escapeHtml(getMonthLabel(state.period))}</strong></div>
-            </div>
-            <div style="text-align:right;font-size:9px;color:#475569;">
-              <div style="font-weight:800;color:#0f2d59;font-size:10px;">No. ${escapeHtml(rep.docNo)}</div>
-              <div>Sumber Data: ${escapeHtml(rep.dataSource || 'Manual')}</div>
-            </div>
-          </div>
+        <!-- ==================== PAGE 1 OF 2 ==================== -->
+        <article class="bp-a4-sheet">
+          <div class="bp-frame">
+            <span class="bp-corner tl"></span>
+            <span class="bp-corner tr"></span>
+            <span class="bp-corner bl"></span>
+            <span class="bp-corner br"></span>
 
-          <div style="display:flex;gap:10px;margin-bottom:10px;align-items:stretch;">
-            <table style="flex:1;border-collapse:collapse;font-size:9.5px;">
-              <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;background:#f8fafc;font-weight:700;width:125px;">Nama PT</td><td style="border:1px solid #cbd5e1;padding:4px 8px;font-weight:800;color:#0f2d59;">${escapeHtml(pt.name)}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;background:#f8fafc;font-weight:700;">Jabatan</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">Personal Trainer</td></tr>
-              <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;background:#f8fafc;font-weight:700;">Penilai / FM</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">${escapeHtml(rep.evaluator || getDefaultEvaluator())}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1;padding:4px 8px;background:#f8fafc;font-weight:700;">Tgl &amp; Waktu Visit</td><td style="border:1px solid #cbd5e1;padding:4px 8px;">${escapeHtml((rep.visitDateTime || '').replace('T', ' '))} WIB</td></tr>
-            </table>
-
-            <div style="width:185px;border:2px solid #0f2d59;border-radius:8px;padding:7px 10px;text-align:center;background:${sc.meta.hexBg};">
-              <div style="font-size:8.5px;font-weight:700;text-transform:uppercase;color:#334155;">Skor Akhir Rapor</div>
-              <div style="font-size:26px;font-weight:800;color:#0f2d59;line-height:1.1;">${sc.total.toFixed(1)}<span style="font-size:11px;color:#475569;"> / 100</span></div>
-              <div style="font-size:10px;font-weight:800;color:${sc.meta.hexText};margin-top:2px;">Grade ${sc.meta.grade} — ${sc.meta.label}</div>
-              <div style="font-size:8px;color:#334155;margin-top:3px;">${sc.countBaik} Baik &bull; ${sc.countWarn} Perlu Peningkatan &bull; ${sc.countKurang} Kurang</div>
+            <div class="bp-ruler bp-mono">
+              <span>GRID // A4-PT-AUDIT &bull; REF: 210&times;297</span>
+              <span>${escapeHtml(clubUpper)} &bull; SHEET 01/02</span>
             </div>
 
-            ${rep.photo ? `
-              <div style="width:140px;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;text-align:center;background:#0f172a;">
-                <img src="${escapeHtml(rep.photo)}" style="width:100%;height:96px;object-fit:contain;display:block;" />
-                <div style="font-size:6.5px;padding:2px 3px;color:#334155;background:#f8fafc;border-top:1px solid #cbd5e1;">${escapeHtml(rep.photoTs || '')}</div>
+            <header class="bp-header bp-grid-bg">
+              <div class="bp-header-left">
+                <div class="bp-brand-row">
+                  <div class="bp-logo">FTL</div>
+                  <div>
+                    <div class="bp-kicker bp-mono">// BLUEPRINT EVALUASI BULANAN PT</div>
+                    <div class="bp-doc-title">RAPOR PERSONAL TRAINER</div>
+                  </div>
+                </div>
+                <div class="bp-meta-inline">
+                  <span>CLUB: <strong>${escapeHtml(clubName)}</strong></span>
+                  <span>SUBJ: <strong>${escapeHtml(pt.name)}</strong> (Personal Trainer)</span>
+                  <span>EVAL: <strong>${escapeHtml(evaluatorName)}</strong> (FM)</span>
+                </div>
               </div>
-            ` : ''}
-          </div>
 
-          <div style="font-size:10.5px;font-weight:800;color:#0f2d59;margin:8px 0 4px;">1. Pencapaian KPI &amp; Perbandingan MoM (Skor: ${sc.p1} / ${sc.p1Max})</div>
-          <table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:left;">Indikator</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">Bulan Lalu</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">Aktual</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">Target</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:left;">Ringkasan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;font-weight:700;">Poin Pencapaian ${rep.momLabel ? `(${escapeHtml(rep.momLabel)})` : ''}</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">${formatNum(rep.pointsPrev)}</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;font-weight:700;">${formatNum(rep.pointsCurr)}</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">${formatNum(rep.pointsTarget)}</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;">${sc.targetPct.toFixed(1)}% target &bull; MoM: ${escapeHtml(momPrint)}</td>
-              </tr>
-              <tr>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;font-weight:700;">Conduct Hours</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">—</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;font-weight:700;">${formatNum(rep.conductCurr)} jam</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">${formatNum(rep.conductTarget)} jam</td>
-                <td style="border:1px solid #cbd5e1;padding:4px 7px;">${sc.condPct.toFixed(1)}% target</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="font-size:10.5px;font-weight:800;color:#0f2d59;margin:8px 0 4px;">2. Monitoring &amp; Administrasi Data PT (Skor: ${sc.p2} / ${sc.p2Max})</div>
-          <table style="width:100%;border-collapse:collapse;font-size:9px;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;width:24px;">No</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:left;">Aspek Monitoring</th>
-                <th style="border:1px solid #cbd5e1;padding:4px 7px;text-align:left;width:160px;">Penilaian</th>
-              </tr>
-            </thead>
-            <tbody>${checklistRows}</tbody>
-          </table>
-
-          <!-- PAGE 2 -->
-          <div class="print-page-break"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f2d59;padding-bottom:6px;margin-bottom:10px;">
-            <div style="font-size:12px;font-weight:800;color:#0f2d59;">FTL GYM — LAMPIRAN COACHING &amp; ASSIGNMENT</div>
-            <div style="font-size:9px;color:#475569;">${escapeHtml(pt.name)} &bull; ${escapeHtml(getMonthLabel(state.period))} &bull; No. ${escapeHtml(rep.docNo)}</div>
-          </div>
-
-          <div style="font-size:10.5px;font-weight:800;color:#0f2d59;margin:6px 0 4px;">3. Bukti Monitoring &amp; Hasil Coaching 1-on-1</div>
-          <table style="width:100%;border-collapse:collapse;font-size:9px;margin-bottom:10px;">
-            <tr><td style="border:1px solid #cbd5e1;padding:4px 7px;background:#f8fafc;font-weight:700;width:160px;">Link MBP</td><td style="border:1px solid #cbd5e1;padding:4px 7px;word-break:break-all;">${escapeHtml(rep.evidence.mbp || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:4px 7px;background:#f8fafc;font-weight:700;">Bukti FW</td><td style="border:1px solid #cbd5e1;padding:4px 7px;word-break:break-all;">${escapeHtml(rep.evidence.fw || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:4px 7px;background:#f8fafc;font-weight:700;">Bukti Before–After</td><td style="border:1px solid #cbd5e1;padding:4px 7px;word-break:break-all;">${escapeHtml(rep.evidence.beforeAfter || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:4px 7px;background:#f8fafc;font-weight:700;">Link Live TikTok / IG</td><td style="border:1px solid #cbd5e1;padding:4px 7px;word-break:break-all;">${escapeHtml(rep.evidence.live || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:5px 7px;background:#f8fafc;font-weight:700;">Kendala PT / Teknis</td><td style="border:1px solid #cbd5e1;padding:5px 7px;white-space:pre-wrap;">${escapeHtml(rep.notes.constraints || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:5px 7px;background:#f8fafc;font-weight:700;">Hasil Diskusi Coaching</td><td style="border:1px solid #cbd5e1;padding:5px 7px;white-space:pre-wrap;">${escapeHtml(rep.notes.coaching || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:5px 7px;background:#f8fafc;font-weight:700;">Feedback Member</td><td style="border:1px solid #cbd5e1;padding:5px 7px;white-space:pre-wrap;">${escapeHtml(rep.notes.memberFeedback || '-')}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1;padding:5px 7px;background:#f8fafc;font-weight:700;">Catatan Lain</td><td style="border:1px solid #cbd5e1;padding:5px 7px;white-space:pre-wrap;">${escapeHtml(rep.notes.other || '-')}</td></tr>
-          </table>
-
-          <div style="font-size:10.5px;font-weight:800;color:#0f2d59;margin:8px 0 4px;">4. Penugasan (Assignment) &amp; Kontrol Timeline (Skor: ${sc.p3} / ${sc.p3Max})</div>
-          <table style="width:100%;border-collapse:collapse;font-size:9px;margin-bottom:12px;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #cbd5e1;padding:5px 7px;width:24px;">No</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 7px;text-align:left;">Penugasan</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 7px;width:85px;">Deadline</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 7px;width:95px;">Status</th>
-                <th style="border:1px solid #cbd5e1;padding:5px 7px;width:130px;text-align:left;">Keterangan</th>
-              </tr>
-            </thead>
-            <tbody>${assignRows}</tbody>
-          </table>
-
-          <div style="border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px;background:#f8fafc;font-size:8.5px;margin-bottom:18px;">
-            <strong>Skala Skor:</strong>
-            Grade A (${state.grades.A}–100) Sangat Baik &bull;
-            Grade B (${state.grades.B}–${state.grades.A - 1}) Baik / Memenuhi Standar &bull;
-            Grade C (${state.grades.C}–${state.grades.B - 1}) Perlu Peningkatan &bull;
-            Grade D (&lt; ${state.grades.C}) Kurang / Evaluasi Khusus
-          </div>
-
-          <div class="print-avoid-break" style="display:flex;justify-content:space-between;gap:40px;margin-top:20px;padding:0 20px;">
-            <div style="flex:1;text-align:center;">
-              <div style="font-size:9.5px;color:#475569;margin-bottom:4px;">Pengecek / Penilai,</div>
-              <div style="height:68px;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:center;">
-                ${rep.signatures?.evaluator ? `<img src="${escapeHtml(rep.signatures.evaluator)}" style="max-height:64px;max-width:100%;" />` : ''}
+              <div class="bp-header-right bp-mono">
+                <div class="bp-tb-cell">
+                  <span class="bp-tb-lbl">DOC. NO</span>
+                  <span class="bp-tb-val">${escapeHtml(rep.docNo || '-')}</span>
+                </div>
+                <div class="bp-tb-cell">
+                  <span class="bp-tb-lbl">PERIODE</span>
+                  <span class="bp-tb-val">${escapeHtml(periodUpper)}</span>
+                </div>
+                <div class="bp-tb-cell">
+                  <span class="bp-tb-lbl">SUMBER DATA</span>
+                  <span class="bp-tb-val">${escapeHtml(String(rep.dataSource || 'Manual').toUpperCase())}</span>
+                </div>
+                <div class="bp-tb-cell">
+                  <span class="bp-tb-lbl">REV. FORM</span>
+                  <span class="bp-tb-val">FTL-BP v5.2</span>
+                </div>
+                <div class="bp-tb-cell" style="grid-column: span 2; border-right: none;">
+                  <span class="bp-tb-lbl">TGL &amp; WAKTU COACHING / VISIT</span>
+                  <span class="bp-tb-val">${escapeHtml(visitText)}</span>
+                </div>
               </div>
-              <div style="font-size:10.5px;font-weight:700;margin-top:4px;">${escapeHtml(rep.evaluator || getDefaultEvaluator())}</div>
-              <div style="font-size:9px;color:#475569;">Fitness Manager</div>
-            </div>
-            <div style="flex:1;text-align:center;">
-              <div style="font-size:9.5px;color:#475569;margin-bottom:4px;">Yang Dievaluasi,</div>
-              <div style="height:68px;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:center;">
-                ${rep.signatures?.pt ? `<img src="${escapeHtml(rep.signatures.pt)}" style="max-height:64px;max-width:100%;" />` : ''}
-              </div>
-              <div style="font-size:10.5px;font-weight:700;margin-top:4px;">${escapeHtml(pt.name)}</div>
-              <div style="font-size:9px;color:#475569;">Personal Trainer</div>
-            </div>
-          </div>
+            </header>
 
-          <div style="margin-top:24px;padding-top:6px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:8px;color:#64748b;">
-            <span>FTL Gym — Rapor Bulanan Personal Trainer &bull; ${escapeHtml(rep.docNo)}</span>
-            <span>Dicetak: ${escapeHtml(printedAt)}</span>
+            <section class="bp-hero">
+              <div class="bp-hero-box bp-hero-box-left">
+                <div class="bp-box-tag bp-mono">
+                  <span>[FIG.01] VERIFIKASI FOTO 1-ON-1</span>
+                  <span class="sub">RATIO 4:3</span>
+                </div>
+                ${photoHtml}
+              </div>
+
+              <div class="bp-hero-box bp-hero-box-right bp-grid-bg">
+                <div class="bp-box-tag bp-mono">
+                  <span>[FIG.02] SKOR AKHIR &amp; STATUS EVALUASI</span>
+                  <span class="sub">BATAS LULUS &ge; ${passTh.toFixed(1)}</span>
+                </div>
+
+                <div class="bp-score-top">
+                  <div>
+                    <div class="bp-score-main-num bp-mono">${sc.total.toFixed(1)}<span class="bp-score-denom">/100</span></div>
+                    <div style="font-size:7.6px;color:#475569;margin-top:3px;font-weight:600;">${escapeHtml(sc.meta.desc)}</div>
+                  </div>
+                  <div class="bp-score-status-col">
+                    <div class="bp-grade-stamp bp-mono" style="border-color:${gradePalette.bd};background:${gradePalette.bg};color:${gradePalette.tx};">${gradePalette.icon} GRADE ${sc.meta.grade} &mdash; ${escapeHtml(sc.meta.label.toUpperCase())}</div>
+                    <div class="bp-pass-gap bp-mono" style="color:${sc.pass ? '#065f46' : '#991b1b'};">
+                      ${sc.pass ? `DI ATAS STANDAR LULUS: +${gapScore.toFixed(1)} POIN` : `GAP KE STANDAR LULUS: ${gapScore.toFixed(1)} POIN`}
+                    </div>
+                  </div>
+                </div>
+
+                <div>${buildBpScoreGaugeSvg(sc.total, state.grades, sc.meta.barColor)}</div>
+
+                <div class="bp-pillar-grid">
+                  <div class="bp-pillar-card">
+                    <div class="bp-pillar-head bp-mono"><span>P1 &bull; KPI</span><span>${p1Pct.toFixed(1)}%</span></div>
+                    <div class="bp-pillar-val bp-mono">${sc.p1.toFixed(1)}<span> / ${sc.p1Max}</span></div>
+                    <div class="bp-meter"><div style="width:${p1Pct.toFixed(1)}%;background:${barColorForPct(p1Pct)};"></div></div>
+                  </div>
+                  <div class="bp-pillar-card">
+                    <div class="bp-pillar-head bp-mono"><span>P2 &bull; ADMIN</span><span>${p2Pct.toFixed(1)}%</span></div>
+                    <div class="bp-pillar-val bp-mono">${sc.p2.toFixed(1)}<span> / ${sc.p2Max}</span></div>
+                    <div class="bp-meter"><div style="width:${p2Pct.toFixed(1)}%;background:${barColorForPct(p2Pct)};"></div></div>
+                  </div>
+                  <div class="bp-pillar-card">
+                    <div class="bp-pillar-head bp-mono"><span>P3 &bull; TUGAS</span><span>${p3Pct.toFixed(1)}%</span></div>
+                    <div class="bp-pillar-val bp-mono">${sc.p3.toFixed(1)}<span> / ${sc.p3Max}</span></div>
+                    <div class="bp-meter"><div style="width:${p3Pct.toFixed(1)}%;background:${barColorForPct(p3Pct)};"></div></div>
+                  </div>
+                </div>
+
+                <div class="bp-cnt-strip bp-mono">
+                  <div class="bp-cnt-box ok"><div class="num">${sc.countBaik}</div><div class="lbl">Baik</div></div>
+                  <div class="bp-cnt-box warn"><div class="num">${sc.countWarn}</div><div class="lbl">Tdk Lkp</div></div>
+                  <div class="bp-cnt-box bad"><div class="num">${sc.countKurang}</div><div class="lbl">Kurang</div></div>
+                  <div class="bp-cnt-box exc"><div class="num">${sc.countExcluded}</div><div class="lbl">Excluded</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="bp-section">
+              <div class="bp-sec-head">
+                <div class="bp-sec-title"><span class="bp-sec-code bp-mono">&sect;01</span> Spec Sheet KPI &amp; Perbandingan MoM</div>
+                <div class="bp-sec-meta bp-mono">SKOR PILAR: ${sc.p1.toFixed(1)} / ${Number(sc.p1Max).toFixed(1)}</div>
+              </div>
+              <table class="bp-table">
+                <thead>
+                  <tr>
+                    <th style="width:31%;">Indikator Kinerja</th>
+                    <th style="width:12%;text-align:right;">Bln Lalu</th>
+                    <th style="width:12%;text-align:right;">Aktual</th>
+                    <th style="width:12%;text-align:right;">Target</th>
+                    <th style="width:33%;">Capaian &amp; Delta MoM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Poin Pencapaian</strong>
+                      ${rep.momLabel ? `<div class="bp-note-inline bp-mono">Rentang: ${escapeHtml(rep.momLabel)}</div>` : ''}
+                    </td>
+                    <td class="bp-mono" style="text-align:right;color:${sc.hasPrev ? '#475569' : '#94a3b8'};">${sc.hasPrev ? formatNum(rep.pointsPrev) : '&mdash;'}</td>
+                    <td class="bp-mono" style="text-align:right;font-weight:800;color:#0f2d59;">${formatNum(rep.pointsCurr)}</td>
+                    <td class="bp-mono" style="text-align:right;">${formatNum(rep.pointsTarget)}</td>
+                    <td>
+                      <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;">
+                        <span class="bp-mono" style="color:${ptsColor};">${sc.targetPct.toFixed(1)}% target</span>
+                        ${momTextHtml}
+                      </div>
+                      <div class="bp-kpi-bar-wrap">
+                        <div class="bp-kpi-bar"><i style="width:${ptsTargetPct.toFixed(1)}%;background:${ptsColor};"></i></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="alt">
+                    <td>
+                      <strong>Conduct Hours</strong>
+                      <div class="bp-note-inline bp-mono">Total jam sesi berjalan</div>
+                    </td>
+                    <td class="bp-mono" style="text-align:right;color:#94a3b8;">&mdash;</td>
+                    <td class="bp-mono" style="text-align:right;font-weight:800;color:#0f2d59;">${formatNum(rep.conductCurr)} jam</td>
+                    <td class="bp-mono" style="text-align:right;">${formatNum(rep.conductTarget)} jam</td>
+                    <td>
+                      <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;">
+                        <span class="bp-mono" style="color:${condColor};">${sc.condPct.toFixed(1)}% target</span>
+                        <span class="bp-mono" style="color:#64748b;">${condRem > 0 ? `Sisa: ${formatNum(condRem)} jam` : 'Target tercapai'}</span>
+                      </div>
+                      <div class="bp-kpi-bar-wrap">
+                        <div class="bp-kpi-bar"><i style="width:${condTargetPct.toFixed(1)}%;background:${condColor};"></i></div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            ${top3Html}
+
+            <section class="bp-section grow" style="border-bottom:none;">
+              <div class="bp-sec-head">
+                <div class="bp-sec-title"><span class="bp-sec-code bp-mono">&sect;02</span> Matriks Monitoring &amp; Administrasi Data PT</div>
+                <div class="bp-sec-meta bp-mono">SKOR PILAR: ${sc.p2.toFixed(1)} / ${Number(sc.p2Max).toFixed(1)} &bull; (${sc.p2Earned.toFixed(1)} / ${sc.p2Active.toFixed(1)} AKTIF)</div>
+              </div>
+              <table class="bp-table">
+                <thead>
+                  <tr>
+                    <th style="width:48px;">Kode</th>
+                    <th>Parameter Audit &amp; Catatan Lapangan</th>
+                    <th style="width:120px;text-align:center;">Status</th>
+                    <th style="width:74px;text-align:right;">Skor</th>
+                  </tr>
+                </thead>
+                <tbody>${checklistRows}</tbody>
+              </table>
+              <div class="bp-mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:6.7px;color:#64748b;margin-top:6px;">
+                <span>LEGENDA: &#9632; BAIK = 100% &nbsp;|&nbsp; &#9680; TDK LKP = 50% &nbsp;|&nbsp; &#9633; KURANG = 0% &nbsp;|&nbsp; &#8856; EXCLUDED = KECUALI PEMBAGI</span>
+                <span>SUB-SKOR = (${sc.p2Earned.toFixed(1)} &divide; ${sc.p2Active.toFixed(1)}) &times; ${sc.p2Max} = ${sc.p2.toFixed(1)}</span>
+              </div>
+            </section>
+
+            <footer class="bp-page-foot bp-mono">
+              <span>${escapeHtml(clubUpper)} &bull; BLUEPRINT RAPOR PT &bull; ${escapeHtml(rep.docNo || '-')}</span>
+              <span>LANJUT KE HALAMAN 02/02 (BUKTI, COACHING &amp; WORK ORDER) &rarr;</span>
+            </footer>
           </div>
-        </div>
+        </article>
+
+        <!-- ==================== PAGE 2 OF 2 ==================== -->
+        <article class="bp-a4-sheet">
+          <div class="bp-frame">
+            <span class="bp-corner tl"></span>
+            <span class="bp-corner tr"></span>
+            <span class="bp-corner bl"></span>
+            <span class="bp-corner br"></span>
+
+            <div class="bp-ruler bp-mono">
+              <span>GRID // A4-PT-AUDIT &bull; LAMPIRAN</span>
+              <span>${escapeHtml(clubUpper)} &bull; SHEET 02/02</span>
+            </div>
+
+            <header class="bp-grid-bg" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1.5px solid #0f2d59;">
+              <div>
+                <div class="bp-kicker bp-mono">// LAMPIRAN EVALUASI &amp; KONTROL TIMELINE</div>
+                <div style="font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:12.5px;font-weight:800;color:#0f2d59;">BUKTI MONITORING, CATATAN COACHING &amp; WORK ORDER</div>
+              </div>
+              <div class="bp-mono" style="text-align:right;font-size:7.6px;color:#475569;line-height:1.35;">
+                <div style="color:#0f2d59;font-weight:800;">${escapeHtml(pt.name.toUpperCase())} &bull; ${escapeHtml(periodUpper)}</div>
+                <div>DOC. ${escapeHtml(rep.docNo || '-')} &bull; SKOR: <strong style="color:${gradePalette.tx};">${sc.total.toFixed(1)} (${sc.meta.grade})</strong></div>
+              </div>
+            </header>
+
+            <section class="bp-section">
+              <div class="bp-sec-head">
+                <div class="bp-sec-title"><span class="bp-sec-code bp-mono">&sect;03</span> Lampiran Bukti Monitoring &amp; Log Coaching 1-on-1</div>
+                <div class="bp-sec-meta bp-mono">REF-01 S/D REF-04</div>
+              </div>
+
+              <div class="bp-ev-grid">
+                <div class="bp-ev-card">
+                  <div class="bp-ev-code bp-mono"><span>REF-MBP</span><span>GOOGLE SHEETS</span></div>
+                  <div class="bp-ev-val">${renderBpEvidenceValue(rep.evidence?.mbp, 'MBP', pt.name, opts.shortMbpLink, false)}</div>
+                </div>
+                <div class="bp-ev-card">
+                  <div class="bp-ev-code bp-mono"><span>REF-FW</span><span>FREE WORKOUT</span></div>
+                  <div class="bp-ev-val">${renderBpEvidenceValue(rep.evidence?.fw, 'FW', pt.name, opts.shortMbpLink, false)}</div>
+                </div>
+                <div class="bp-ev-card">
+                  <div class="bp-ev-code bp-mono"><span>REF-BA</span><span>BEFORE &ndash; AFTER</span></div>
+                  <div class="bp-ev-val">${renderBpEvidenceValue(rep.evidence?.beforeAfter, 'Before–After', pt.name, opts.shortMbpLink, false)}</div>
+                </div>
+                <div class="bp-ev-card">
+                  <div class="bp-ev-code bp-mono"><span>REF-LIVE</span><span>TIKTOK / INSTAGRAM</span></div>
+                  <div class="bp-ev-val">${renderBpEvidenceValue(rep.evidence?.live, 'Live Sosmed', pt.name, opts.shortMbpLink, true)}</div>
+                </div>
+              </div>
+
+              ${notesContainerHtml}
+            </section>
+
+            <section class="bp-section grow" style="border-bottom:none;">
+              <div class="bp-sec-head">
+                <div class="bp-sec-title"><span class="bp-sec-code bp-mono">&sect;04</span> Work Order / Penugasan &amp; Kontrol Timeline</div>
+                <div class="bp-sec-meta bp-mono">SKOR PILAR: ${sc.p3.toFixed(1)} / ${Number(sc.p3Max).toFixed(1)}</div>
+              </div>
+
+              <table class="bp-table bp-work-order-table">
+                <thead>
+                  <tr>
+                    <th style="width:28px;text-align:center;">ID</th>
+                    <th>Instruksi Kerja / Target Penugasan</th>
+                    <th style="width:${opts.showTop3AndWeekly ? '146px' : '185px'};">
+                      Keterangan / Konsekuensi
+                      <div class="bp-th-sub-punish">Punishment jika tidak selesai</div>
+                    </th>
+                    <th style="width:66px;text-align:center;">Due Date</th>
+                    <th style="width:56px;text-align:center;">Status</th>
+                    ${wkHeadersHtml}
+                    <th class="bp-chk-col bp-mono" style="width:26px;">OK</th>
+                  </tr>
+                </thead>
+                <tbody>${assignRowsHtml}</tbody>
+              </table>
+
+              ${punishPolicyHtml}
+              ${wkLegendHtml}
+
+              <div style="margin-top:10px;border:1px solid #cbd5e1;padding:7px 10px;background:#fafcff;">
+                <div class="bp-mono" style="font-size:7px;font-weight:800;color:#0f2d59;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
+                  // CATATAN FOLLOW-UP MINGGUAN (TULISAN TANGAN SAAT REVIEW)
+                </div>
+                <div style="height:54px;background-image:repeating-linear-gradient(to bottom, transparent, transparent 16px, #dce4ee 17px);"></div>
+              </div>
+            </section>
+
+            <div class="bp-titleblock print-avoid-break">
+              <div class="bp-tb-scale-bar bp-grid-bg">
+                <div class="bp-tb-scale-items bp-mono">
+                  <strong style="color:#0f2d59;">SKALA SKOR:</strong>
+                  <span class="bp-sc-chip"><i class="bp-sc-dot" style="background:#059669;"></i> A (${state.grades.A}&ndash;100) Sangat Baik</span>
+                  <span class="bp-sc-chip"><i class="bp-sc-dot" style="background:#1d63dc;"></i> B (${state.grades.B}&ndash;${state.grades.A - 1}) Baik</span>
+                  <span class="bp-sc-chip"><i class="bp-sc-dot" style="background:#d97706;"></i> C (${state.grades.C}&ndash;${state.grades.B - 1}) Perlu Peningkatan</span>
+                  <span class="bp-sc-chip"><i class="bp-sc-dot" style="background:#dc2626;"></i> D (&lt;${state.grades.C}) Kurang</span>
+                </div>
+                <div class="bp-mono" style="font-weight:800;color:#0f2d59;">BATAS LULUS &ge; ${passTh}</div>
+              </div>
+
+              <div class="bp-tb-sign-grid">
+                <div class="bp-tb-sign-cell">
+                  <div class="bp-sign-role bp-mono">DIVERIFIKASI / PENILAI,</div>
+                  <div class="bp-sign-space">
+                    ${rep.signatures?.evaluator
+                      ? `<img src="${escapeHtml(rep.signatures.evaluator)}" alt="TTD Penilai" />`
+                      : '<span class="bp-mono" style="font-size:7px;color:#94a3b8;">[ TTD FM ]</span>'}
+                  </div>
+                  <div class="bp-sign-name">${escapeHtml(evaluatorName)}</div>
+                  <div class="bp-sign-sub">Fitness Manager &bull; ${escapeHtml(clubName)}</div>
+                </div>
+
+                <div class="bp-tb-sign-cell">
+                  <div class="bp-sign-role bp-mono">YANG DIEVALUASI / PENERIMA,</div>
+                  <div class="bp-sign-space">
+                    ${rep.signatures?.pt
+                      ? `<img src="${escapeHtml(rep.signatures.pt)}" alt="TTD PT" />`
+                      : '<span class="bp-mono" style="font-size:7px;color:#94a3b8;">[ TTD PT ]</span>'}
+                  </div>
+                  <div class="bp-sign-name">${escapeHtml(pt.name)}</div>
+                  <div class="bp-sign-sub">Personal Trainer &bull; ${escapeHtml(clubName)}</div>
+                </div>
+
+                <div class="bp-tb-sign-cell bp-mono">
+                  <div class="bp-doc-stamp-row">
+                    <div class="bp-tb-lbl">NO. DOKUMEN</div>
+                    <div class="bp-tb-val" style="font-size:7.6px;">${escapeHtml(rep.docNo || '-')}</div>
+                  </div>
+                  <div class="bp-doc-stamp-row">
+                    <div class="bp-tb-lbl">SKOR / GRADE</div>
+                    <div class="bp-tb-val" style="color:${gradePalette.tx};font-size:8.8px;">${sc.total.toFixed(1)} / 100 (${sc.meta.grade})</div>
+                  </div>
+                  <div class="bp-doc-stamp-row">
+                    <div class="bp-tb-lbl">DICETAK PADA</div>
+                    <div class="bp-tb-val" style="font-size:6.9px;">${escapeHtml(printedAt)}</div>
+                  </div>
+                  <div class="bp-doc-stamp-row">
+                    <div class="bp-tb-lbl">HALAMAN</div>
+                    <div class="bp-tb-val">02 / 02</div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="bp-page-foot bp-mono">
+                <span>FTL GYM &mdash; TECHNICAL BLUEPRINT RAPOR PT (FTL-BP v5.2)</span>
+                <span>DOKUMEN SAH INTERNAL &bull; ${escapeHtml(clubUpper)}</span>
+              </footer>
+            </div>
+          </div>
+        </article>
       `;
 
-      setTimeout(() => {
+      // Tunggu foto & tanda tangan selesai decode sebelum dialog cetak dibuka
+      const imgs = Array.from(printArea.querySelectorAll('img'));
+      const waitImgs = imgs.map(img => img.complete
+        ? Promise.resolve()
+        : new Promise(resolve => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+          })
+      );
+      let printed = false;
+      const triggerPrint = () => {
+        if (printed) return;
+        printed = true;
         window.print();
-      }, 150);
+      };
+      Promise.all(waitImgs).then(() => setTimeout(triggerPrint, 80));
+      setTimeout(triggerPrint, 450);
     }
 
     // ================= GOOGLE SHEETS SYNC INTEGRATION =================
